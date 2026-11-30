@@ -13,11 +13,13 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
 
-  // close menus when the route changes
-  useEffect(() => {
+  // close menus when the route changes (adjust state during render, no effect needed)
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
     setOpenMenu(null);
     setMobileOpen(false);
-  }, [pathname]);
+  }
 
   // close on Escape or click outside
   useEffect(() => {

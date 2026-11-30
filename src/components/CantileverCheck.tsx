@@ -12,13 +12,17 @@ const fields = [
 ] as const;
 type Key = (typeof fields)[number]["id"];
 
+type CheckResult =
+  | { ok: false; error: string }
+  | { ok: true; fe: number; exact: number; diff: number };
+
 export function CantileverCheck() {
   const [v, setV] = useState<Record<Key, string>>({ L: "3", P: "10", b: "300", h: "500" });
 
-  const result = useMemo(() => {
+  const result = useMemo((): CheckResult => {
     const n = Object.fromEntries(fields.map((f) => [f.id, Number(v[f.id])])) as Record<Key, number>;
     const bad = fields.find((f) => !Number.isFinite(n[f.id]) || n[f.id] < f.min || n[f.id] > f.max);
-    if (bad) return { error: `${bad.label} must be between ${bad.min} and ${bad.max}.` };
+    if (bad) return { ok: false, error: `${bad.label} must be between ${bad.min} and ${bad.max}.` };
 
     const L = n.L, P = n.P * 1000, b = n.b / 1000, h = n.h / 1000;
     const p = sectionProps(b, h, E, 0.2);
@@ -29,11 +33,13 @@ export function CantileverCheck() {
         [Array(6).fill(true), Array(6).fill(false)], loads);
       const fe = -r.u[8] * 1000;
       const exact = ((P * L ** 3) / (3 * E * p.Iz)) * 1000;
-      return { fe, exact, diff: (Math.abs(fe - exact) / exact) * 100 };
+      return { ok: true, fe, exact, diff: (Math.abs(fe - exact) / exact) * 100 };
     } catch {
-      return { error: "The solver could not solve this model." };
+      return { ok: false, error: "The solver could not solve this model." };
     }
   }, [v]);
+
+  const fmt = (x: number) => `${x.toFixed(4)} mm`;
 
   return (
     <div className="grid items-start gap-[clamp(28px,5vw,72px)] md:grid-cols-2">
@@ -53,7 +59,7 @@ export function CantileverCheck() {
             </label>
           ))}
         </div>
-        {"error" in result && <p role="alert" className="mt-3 text-[13px] text-red-700">{result.error}</p>}
+        {!result.ok && <p role="alert" className="mt-3 text-[13px] text-red-700">{result.error}</p>}
       </div>
 
       <div className="rounded-[18px] border border-line bg-white p-[26px]">
@@ -65,12 +71,20 @@ export function CantileverCheck() {
             </tr>
           </thead>
           <tbody>
-            <tr><td className="border-b border-line py-3">Finite element solver</td>
-              <td className="whitespace-nowrap border-b border-line py-3 text-right font-semibold">{"fe" in result ? `${result.fe.toFixed(4)} mm` : "—"}</td></tr>
-            <tr><td className="border-b border-line py-3">Beam theory, PL³/3EI</td>
-              <td className="whitespace-nowrap border-b border-line py-3 text-right font-semibold">{"exact" in result ? `${result.exact.toFixed(4)} mm` : "—"}</td></tr>
-            <tr><td className="py-3">Difference</td>
-              <td className="py-3 text-right font-semibold">{"diff" in result ? (result.diff < 1e-6 ? "< 0.000001 %" : `${result.diff.toFixed(6)} %`) : "—"}</td></tr>
+            <tr>
+              <td className="border-b border-line py-3">Finite element solver</td>
+              <td className="whitespace-nowrap border-b border-line py-3 text-right font-semibold">{result.ok ? fmt(result.fe) : "—"}</td>
+            </tr>
+            <tr>
+              <td className="border-b border-line py-3">Beam theory, PL³/3EI</td>
+              <td className="whitespace-nowrap border-b border-line py-3 text-right font-semibold">{result.ok ? fmt(result.exact) : "—"}</td>
+            </tr>
+            <tr>
+              <td className="py-3">Difference</td>
+              <td className="py-3 text-right font-semibold">
+                {result.ok ? (result.diff < 1e-6 ? "< 0.000001 %" : `${result.diff.toFixed(6)} %`) : "—"}
+              </td>
+            </tr>
           </tbody>
         </table>
         <p className="mt-3 text-[13px] text-mute">E = 25 GPa. The frame element is exact for this case, so the two values agree to rounding error.</p>
