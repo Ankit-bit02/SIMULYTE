@@ -1,45 +1,38 @@
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
+import { CurrentYear } from "@/components/CurrentYear";
 import { footerNav } from "@/config/nav";
 import { site } from "@/config/site";
-import { Logo } from "./Logo";
-import { NewsletterForm } from "./NewsletterForm";
-import { CurrentYear } from "./CurrentYear";
 
 export function Footer() {
   return (
-    <footer className="band bg-night pb-8 text-sm text-[#c4cfdb]">
-      <div className="wrap">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.6fr_repeat(5,minmax(0,1fr))]">
-          <div>
-            <Logo size={26} />
-            <p className="mt-3">Physics-based engineering simulation software.</p>
-            <NewsletterForm />
+    <footer className="border-t border-rule-2 bg-subtle">
+      <div className="shell pb-8 pt-14">
+        <div className="grid grid-cols-2 gap-8 text-sm md:grid-cols-5">
+          <div className="col-span-2 md:col-span-1">
+            <Logo size={20} />
+            <p className="mt-3 text-soft">Structural simulation software. Kathmandu, Nepal.</p>
           </div>
-          {footerNav.map((col) => (
-            <div key={col.title}>
-              <h4 className="mb-3 text-[15px] font-bold text-white">{col.title}</h4>
-              {col.links.map((l) => (
-                <Link key={l.href + l.label} href={l.href} className="block py-1 hover:text-white">
-                  {l.label}
+          {footerNav.map((group) => (
+            <div key={group.title} className="flex flex-col gap-2.5">
+              <span className="font-medium">{group.title}</span>
+              {group.links.map((link) => (
+                <Link key={link.label} href={link.href} className="text-soft transition-colors hover:text-fg">
+                  {link.label}
                 </Link>
               ))}
             </div>
           ))}
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-night-line pt-5">
+        <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-rule pt-5 text-[13px] text-soft">
           <span>
-            © <CurrentYear /> {site.name}. All rights reserved. · {site.email}
+              © <CurrentYear /> {site.name}
           </span>
-          <span className="flex gap-4">
-            {site.social.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-                {s.label}
-              </a>
-            ))}
-          </span>
+          <a href={`mailto:${site.email}`} className="transition-colors hover:text-fg">
+            {site.email}
+          </a>
         </div>
-        <p className="mt-2 text-[13px] text-[#73859a]">Brand name, contact details and social links are placeholders.</p>
       </div>
     </footer>
   );

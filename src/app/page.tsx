@@ -1,250 +1,330 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { ButtonLink } from "@/components/ButtonLink";
-import { HeroWindow } from "@/components/HeroWindow";
-import { ResultViewer } from "@/components/ResultViewer";
-import { Reveal } from "@/components/Reveal";
-import { SeismicChart } from "@/components/SeismicChart";
-import { SimCaption } from "@/components/SimCaption";
-import { WorkflowSteps } from "@/components/WorkflowSteps";
-import { differentiators, researchAreas, technologies } from "@/content/home";
-import { industries } from "@/content/industries";
-import { articles, categoryLabels, formatDate } from "@/content/articles";
+import {
+  hero,
+  platform,
+  plate,
+  steps,
+  verified,
+  homeIndustries,
+  featuredResources,
+} from "@/content/home";
 
-const statusTag = {
-  supported: ["Supported today", "bg-[#e3f4ea] text-ok"],
-  future: ["Future application", "bg-[#fbf0dc] text-plan"],
-} as const;
+const h2 = "text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[40px]";
+const btnDark =
+  "rounded-lg bg-fg px-5 py-3 text-[15px] font-medium text-white transition-colors hover:bg-black";
+const btnLight =
+  "rounded-lg border border-field bg-white px-5 py-[11px] text-[15px] font-medium text-fg transition-colors hover:border-fg";
 
 export default function HomePage() {
   return (
-    <main>
-      {/* 1. Hero */}
-      <section className="band bg-night text-center text-night-ink bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(47,107,255,0.16),transparent_70%)]">
-        <div className="wrap">
-          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-night-line bg-[#0f1824] px-3 py-1.5 text-[13px] font-medium">
-            <i className="size-2 rounded-full bg-[#22c55e] shadow-[0_0_0_3px_rgba(34,197,94,0.2)]" />
-            Finite element solver running live in this page
+    <>
+      <Hero />
+      <Platform />
+      <Plate />
+      <Steps />
+      <Verified />
+      <Industries />
+      <Resources />
+      <Cta />
+    </>
+  );
+}
+
+/* ---------------- Hero ---------------- */
+
+function Hero() {
+  const w = hero.window;
+  return (
+    <section className="shell flex flex-wrap items-center gap-12 pb-24 pt-16 md:gap-14 md:pt-22">
+      <div className="min-w-0 flex-[1.1_1_480px]">
+        <h1 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] md:text-[36px]">
+          {hero.title[0]} <br className="hidden sm:block" />
+          {hero.title[1]}
+        </h1>
+        <p className="mt-5 max-w-[440px] text-lg text-body">{hero.lead}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/contact" className={btnDark}>Request a demo</Link>
+          <Link href="/products" className={btnLight}>Explore the platform</Link>
+        </div>
+        <div className="mt-11 flex flex-wrap gap-x-7 gap-y-2 text-[13px] text-soft">
+          {hero.tags.map((t) => <span key={t}>{t}</span>)}
+        </div>
+      </div>
+
+      {/* product window */}
+      <div className="min-w-0 flex-[1.3_1_520px] overflow-hidden rounded-[14px] border border-[#E2E5EA] bg-white shadow-[0_1px_2px_rgba(16,24,40,.04),0_12px_32px_-12px_rgba(16,24,40,.12)]">
+        <div className="flex h-11 items-center gap-4 border-b border-rule-2 px-4 text-[13px]">
+          <span className="hidden font-medium sm:inline">{w.project}</span>
+          <span className="hidden text-faint sm:inline">/</span>
+          <div className="flex gap-1">
+            {w.tabs.map((t, i) => (
+              <span key={t} className={i === 0 ? "rounded-md bg-chip px-2.5 py-1 font-medium" : "px-2.5 py-1 text-soft"}>
+                {t}
+              </span>
+            ))}
+          </div>
+          <span className="ml-auto flex items-center gap-1.5 text-xs text-[#15803D]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
+            Solved
           </span>
-          <h1 className="mx-auto max-w-[15ch] text-[clamp(40px,6.4vw,80px)] font-extrabold">Engineer the future through simulation.</h1>
-          <p className="mx-auto mt-5 max-w-[60ch] text-[19px] text-[#a9b8c8]">
-            Advanced physics-based simulation technology that helps engineers understand, analyse and predict how structures and
-            materials behave in the real world.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <ButtonLink href="/technology" variant="light">Explore our technology</ButtonLink>
-            <ButtonLink href="/contact?tab=demo" variant="outlineDark">Request a demo</ButtonLink>
-          </div>
-          <HeroWindow />
         </div>
-      </section>
 
-      {/* 2. Introduction */}
-      <section className="band">
-        <div className="wrap grid items-center gap-[clamp(28px,5vw,72px)] md:grid-cols-2">
-          <Reveal>
-            <h2 className="text-[clamp(30px,4vw,52px)] font-bold">Bridging the gap between engineering and reality.</h2>
-            <p className="mt-4 max-w-[60ch] text-[19px]">
-              We build software that lets engineers test a structure before it exists. Change a column, add a load, shake the
-              ground, and see the calculated response in seconds.
-            </p>
-            <p className="mt-4 text-mute">
-              Simulation turns physical questions into numerical ones. A virtual model is cheap to change, so engineers can try many
-              options, see where stress concentrates and how far a frame sways, and bring better evidence to real-world decisions.
-              Our mission is to make that analysis accessible, transparent and understandable, starting with structural engineering
-              in Nepal.
-            </p>
-            <ButtonLink href="/about" className="mt-6">About the company</ButtonLink>
-          </Reveal>
-          <figure>
-            <ResultViewer className="h-[440px] rounded-[18px]" label="Displacement contour under lateral load"
-              scene={{ kind: "building", mode: "disp", deform: 1.4, ghost: true }} yaw={-0.5} pitch={0.28} distance={1.75} />
-            <SimCaption kind="intro" className="mt-2.5 text-[13px] text-mute" />
-          </figure>
-        </div>
-      </section>
+        <div className="flex">
+          <div className="hidden w-12 flex-col items-center gap-3.5 border-r border-rule-2 py-3 text-faint sm:flex" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 21V9l9-6 9 6v12M9 21v-7h6v7" /></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 4h16v16H4zM4 12h16M12 4v16" /></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M12 3v14M6 11l6 6 6-6M4 21h16" /></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2457F5" strokeWidth="1.6"><path d="M3 12c3-6 6-6 9 0s6 6 9 0" /></svg>
+          </div>
 
-      {/* 3. Core technology */}
-      <section className="band bg-white">
-        <div className="wrap">
-          <div className="mb-10 text-center">
-            <h2 className="text-[clamp(30px,4vw,52px)] font-bold">Engineering intelligence through computational science.</h2>
-            <p className="mx-auto mt-3 max-w-[60ch] text-[19px] text-mute">Six technologies work together inside the platform.</p>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {technologies.map(({ title, text, href, icon: Icon }, i) => (
-              <Reveal key={title} delay={i * 0.05} className="rounded-[18px] border border-line bg-white p-[26px]">
-                <div className="mb-4 grid size-[46px] place-items-center rounded-xl bg-ink text-white"><Icon size={22} /></div>
-                <h3 className="text-[21px] font-bold">{title}</h3>
-                <p className="mt-2 text-mute">{text}</p>
-                <Link href={href} className="mt-4 inline-flex items-center gap-1 font-semibold hover:underline">
-                  Learn more <ArrowRight size={16} />
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Featured product */}
-      <section className="band">
-        <div className="wrap">
-          <div className="mb-8 grid items-end gap-6 md:grid-cols-2">
-            <h2 className="text-[clamp(30px,4vw,52px)] font-bold">Introducing our Structural Simulation Platform.</h2>
-            <p className="text-[19px] text-mute">
-              Model a structure, define materials, supports and loads, run a finite element analysis, and inspect stress, strain and
-              deformation in 3D.
-            </p>
-          </div>
-          <div className="overflow-hidden rounded-[18px] border border-night-line bg-[#080d15]">
-            <div className="flex h-11 items-center gap-3.5 border-b border-night-line bg-[#0a111b] px-3.5 text-[12.5px] text-[#8ea0b3]">
-              <span className="flex gap-1.5">{[0, 1, 2].map((i) => <i key={i} className="size-2.5 rounded-full bg-[#26354a]" />)}</span>
-              <span className="font-semibold text-white">Results · von Mises stress</span>
-              <span className="hidden sm:inline">Steel plate 2.0 × 1.5 m · 3,185 nodes</span>
+          <div className="relative h-[340px] flex-1 bg-[#FCFDFE] bg-[linear-gradient(#EEF1F6_1px,transparent_1px),linear-gradient(90deg,#EEF1F6_1px,transparent_1px)] bg-[size:28px_28px] md:h-[440px]">
+            <div className="absolute inset-y-5 left-5 right-[110px] top-7">
+              <Image
+                src={w.image.src}
+                width={w.image.width}
+                height={w.image.height}
+                alt={w.image.alt}
+                priority
+                sizes="(min-width: 1024px) 520px, 80vw"
+                className="h-full w-full object-contain"
+              />
             </div>
-            <ResultViewer className="h-[clamp(320px,42vw,480px)]" label="Plate bending result with von Mises stress on a dense mesh"
-              scene={{ kind: "plate", field: "stress" }} yaw={-0.55} pitch={0.62} />
+            <div className="absolute right-4 top-4 rounded-lg border border-rule bg-white px-3 py-2.5 font-mono text-[11px] text-body">
+              <div className="mb-1.5 font-sans font-medium text-fg">|u| mm</div>
+              <div className="grid grid-cols-[10px_auto] items-center gap-x-2 leading-4">
+                {w.legend.map((l) => (
+                  <div key={l.value} className="contents">
+                    <i className="h-4" style={{ background: l.color }} />
+                    <span>{l.value}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <SimCaption kind="plate" className="mt-2.5 text-[13px] text-mute" />
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {[
-              ["Model and configure", "3D structural modelling, material properties and boundary conditions."],
-              ["Load and solve", "Gravity, point, member, lateral, wind and ground-motion loads, solved by finite element analysis."],
-              ["Inspect and compare", "Stress, strain and deformation views, and side-by-side scenario comparison."],
-            ].map(([t, d]) => (
-              <div key={t}><h3 className="text-[21px] font-bold">{t}</h3><p className="mt-2 text-mute">{d}</p></div>
-            ))}
-          </div>
-          <ButtonLink href="/products" className="mt-6">Explore the platform</ButtonLink>
         </div>
-      </section>
 
-      {/* 5. How it works */}
-      <section className="band bg-white">
-        <div className="wrap">
-          <h2 className="text-[clamp(30px,4vw,52px)] font-bold">From virtual models to engineering insights.</h2>
-          <WorkflowSteps />
-        </div>
-      </section>
+        <dl className="grid grid-cols-2 border-t border-rule-2 md:grid-cols-4">
+          {w.kpis.map((k, i) => (
+            <div
+              key={k.label}
+              className={`px-4 py-3.5 ${i % 2 === 0 ? "border-r border-rule-2" : ""} ${i < 2 ? "border-b border-rule-2 md:border-b-0" : ""} ${i === 1 ? "md:border-r" : ""}`}
+            >
+              <dt className="text-xs text-soft">{k.label}</dt>
+              <dd className="mt-0.5 font-mono text-xl">
+                {k.value} {k.unit && <span className="text-xs text-soft">{k.unit}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
 
-      {/* 6. Industry applications */}
-      <section className="band">
-        <div className="wrap">
-          <h2 className="text-[clamp(30px,4vw,52px)] font-bold">Simulation across engineering disciplines.</h2>
-          <p className="mt-3 max-w-[60ch] text-[19px] text-mute">
-            Building frames are supported today. Other disciplines are directions we are working towards, and each card says which.
-          </p>
-          <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {industries.map((ind) => {
-              const [tag, cls] = statusTag[ind.status];
-              return (
-                <Link key={ind.slug} href={`/industries#${ind.slug}`}
-                  className="group flex flex-col rounded-[18px] border border-line bg-white p-[26px] transition-colors hover:border-ink">
-                  <span className={`mb-3 self-start rounded-full px-2.5 py-0.5 text-xs font-semibold ${cls}`}>{tag}</span>
-                  <h3 className="text-[21px] font-bold group-hover:underline">{ind.cardTitle}</h3>
-                  <p className="mt-2 flex-1 text-mute">{ind.summary}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 font-semibold">Learn more <ArrowRight size={16} /></span>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+/* ---------------- Platform ---------------- */
 
-      {/* 7. Visualization gallery */}
-      <section className="band bg-night text-night-ink">
-        <div className="wrap">
-          <div className="mb-10 text-center">
-            <h2 className="text-[clamp(30px,4vw,52px)] font-bold">See what engineering simulation reveals.</h2>
-            <p className="mx-auto mt-3 max-w-[60ch] text-[19px] text-night-mute">Every image here is rendered from numerical results computed on this page.</p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { cap: "Structural stress distribution", el: <ResultViewer className="h-full" label="Combined stress on the frame" scene={{ kind: "building", mode: "stress", deform: 0.8 }} yaw={-0.95} pitch={0.3} distance={1.6} legend={false} /> },
-              { cap: "Material stress in a bending plate", el: <ResultViewer className="h-full" label="Plate von Mises stress" scene={{ kind: "plate", field: "stress" }} yaw={-0.35} pitch={0.72} distance={2.2} legend={false} /> },
-              { cap: "Finite element mesh and nodes", el: <ResultViewer className="h-full" label="Mesh with nodes and supports" scene={{ kind: "building", mode: "mesh", nodes: true, supports: true }} yaw={-0.4} pitch={0.5} distance={1.6} legend={false} /> },
-              { cap: "Building deformation, displacement contour", el: <ResultViewer className="h-full" label="Building deformation" scene={{ kind: "building", mode: "disp", deform: 1.4, ghost: true }} yaw={-0.62} pitch={0.22} distance={1.7} legend={false} /> },
-              { cap: "Seismic response, T = 0.9 s, 5% damping", el: <SeismicChart /> },
-              { cap: "Model comparison on one stress scale", el: <ResultViewer className="h-full" label="Two column sizes compared" scene={{ kind: "compare" }} legend={false} /> },
-            ].map((g) => (
-              <figure key={g.cap}>
-                <div className="h-[280px] overflow-hidden rounded-[18px] border border-night-line">{g.el}</div>
-                <figcaption className="mt-2.5 text-[13px] text-night-mute">{g.cap}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <SimCaption kind="compare" className="mt-4 text-center text-[13px] text-night-mute" />
+function Platform() {
+  return (
+    <section id="platform" className="border-y border-rule-2 bg-subtle">
+      <div className="shell py-20 md:py-24">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className={`${h2} max-w-[520px]`}>{platform.title}</h2>
+          <p className="max-w-[400px] text-body">{platform.lead}</p>
         </div>
-      </section>
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {platform.cards.map((c) => (
+            <article key={c.title} className="overflow-hidden rounded-[14px] border border-rule bg-white">
+              <div className="flex h-60 items-center justify-center bg-[#F5F7FA] p-4">
+                <Image
+                  src={c.image.src}
+                  width={c.image.width}
+                  height={c.image.height}
+                  alt={c.image.alt}
+                  sizes="(min-width: 768px) 380px, 90vw"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <div className="px-[22px] pb-6 pt-5">
+                <h3 className="text-lg font-semibold">{c.title}</h3>
+                <p className="mt-1.5 text-[15px] text-body">{c.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
-      {/* 8. Why choose us */}
-      <section className="band bg-white">
-        <div className="wrap">
-          <h2 className="mb-10 text-center text-[clamp(30px,4vw,52px)] font-bold">Built around engineering. Powered by computation.</h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {differentiators.map((d, i) => (
-              <Reveal key={d.title} delay={i * 0.05} className="rounded-[18px] border border-line bg-white p-[26px]">
-                <h3 className="text-[21px] font-bold">{d.title}</h3>
-                <p className="mt-2 text-mute">{d.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+/* ---------------- Plate ---------------- */
 
-      {/* 9. Research */}
-      <section className="band">
-        <div className="wrap grid items-center gap-[clamp(28px,5vw,72px)] md:grid-cols-2">
-          <div>
-            <h2 className="text-[clamp(30px,4vw,52px)] font-bold">Advancing the future of engineering simulation.</h2>
-            <p className="mt-4 max-w-[60ch] text-[19px] text-mute">
-              Research and development sits at the centre of the company. We publish our methods and the checks we run against known solutions.
-            </p>
-            <ButtonLink href="/technology#rnd" className="mt-6">Research and innovation</ButtonLink>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            {researchAreas.map((r) => (
-              <div key={r} className="rounded-[18px] border border-line bg-white p-5 font-semibold">{r}</div>
-            ))}
-          </div>
-        </div>
-      </section>
+function Plate() {
+  return (
+    <section className="shell flex flex-wrap items-center gap-16 py-24 md:py-[104px]">
+      <div className="flex h-[300px] min-w-0 flex-[1.5_1_520px] items-center justify-center rounded-2xl bg-[#F5F7FA] p-6 md:h-[420px]">
+        <Image
+          src={plate.image.src}
+          width={plate.image.width}
+          height={plate.image.height}
+          alt={plate.image.alt}
+          sizes="(min-width: 1024px) 680px, 90vw"
+          className="h-full w-full object-contain"
+        />
+      </div>
+      <div className="min-w-0 flex-[1_1_320px]">
+        <h2 className={h2}>{plate.title}</h2>
+        <p className="mt-4 text-body">{plate.lead}</p>
+        <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-7">
+          {plate.stats.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse">
+              <dt className="mt-0.5 text-[13px] text-soft">{s.label}</dt>
+              <dd className="font-mono text-[30px] tracking-[-0.02em]">
+                {s.value}
+                {s.unit && <span className="text-[15px] text-soft"> {s.unit}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
 
-      {/* 10. Resources */}
-      <section className="band bg-white">
-        <div className="wrap">
-          <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
-            <h2 className="text-[clamp(30px,4vw,52px)] font-bold">Resources and insights.</h2>
-            <ButtonLink href="/resources" variant="secondary">All resources</ButtonLink>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {articles.slice(0, 3).map((a) => (
-              <Link key={a.slug} href={`/resources/${a.slug}`}
-                className="group flex flex-col rounded-[18px] border border-line bg-white p-[26px] hover:border-ink">
-                <span className="mb-2 text-[13px] text-mute">{categoryLabels[a.category]} · {formatDate(a.date)} · {a.minutes} min read</span>
-                <h3 className="text-[21px] font-bold group-hover:underline">{a.title}</h3>
-                <p className="mt-2 flex-1 text-mute">{a.summary}</p>
-                <span className="mt-4 inline-flex items-center gap-1 font-semibold">Read <ArrowRight size={16} /></span>
-              </Link>
-            ))}
-          </div>
-          <p className="mt-4 text-[13px] text-mute">Articles are demonstration content written for this prototype.</p>
-        </div>
-      </section>
+/* ---------------- How it works ---------------- */
 
-      {/* 11. Final CTA */}
-      <section className="band bg-night text-center text-night-ink bg-[radial-gradient(ellipse_60%_70%_at_50%_100%,rgba(47,107,255,0.22),transparent_70%)]">
-        <div className="wrap max-w-[860px]">
-          <h2 className="text-[clamp(30px,4vw,52px)] font-bold">Let&apos;s build a more predictable engineering future.</h2>
-          <p className="mx-auto mt-3 max-w-[60ch] text-[19px] text-night-mute">
-            Discover how computational simulation can transform your engineering workflows.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <ButtonLink href="/contact?tab=demo" variant="light">Request a demo</ButtonLink>
-            <ButtonLink href="/contact" variant="outlineDark">Contact our team</ButtonLink>
-          </div>
+function Steps() {
+  return (
+    <section className="border-t border-rule-2">
+      <div className="shell py-20 md:py-22">
+        <h2 className={h2}>How it works</h2>
+        <ol className="mt-11 grid grid-cols-2 border-t border-rule sm:grid-cols-3 lg:grid-cols-5">
+          {steps.map((s) => (
+            <li key={s.title} className="pr-6 pt-6">
+              <div className="font-mono text-[13px] text-accent">{s.title}</div>
+              <p className="mt-2.5 text-[15px] text-body">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Verified ---------------- */
+
+function Verified() {
+  const th = "px-3 py-3.5 font-medium border-b border-rule-2 text-right";
+  const td = "px-3 py-3.5 text-right";
+  return (
+    <section id="verified" className="border-y border-rule-2 bg-subtle">
+      <div className="shell flex flex-wrap items-center gap-14 py-20 md:py-24">
+        <div className="min-w-0 flex-[1_1_320px]">
+          <h2 className={h2}>{verified.title}</h2>
+          <p className="mt-4 max-w-[380px] text-body">{verified.lead}</p>
+          <Link href="/technology" className="mt-7 inline-block font-medium text-accent hover:underline">
+            How we verify →
+          </Link>
         </div>
-      </section>
-    </main>
+        <div className="min-w-0 flex-[1.4_1_520px] overflow-x-auto rounded-[14px] border border-rule bg-white">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="text-left text-xs text-soft">
+                <th className="border-b border-rule-2 px-5 py-3.5 font-medium">Benchmark</th>
+                <th className={th}>Solver</th>
+                <th className={th}>Exact</th>
+                <th className={`${th} pr-5`}>Error</th>
+              </tr>
+            </thead>
+            <tbody className="font-mono">
+              {verified.rows.map((r, i) => {
+                const line = i < verified.rows.length - 1 ? "border-b border-chip" : "";
+                return (
+                  <tr key={r.name} className={line}>
+                    <td className="whitespace-nowrap px-5 py-3.5 font-sans">{r.name}</td>
+                    <td className={`${td} whitespace-nowrap`}>{r.solver}</td>
+                    <td className={`${td} whitespace-nowrap`}>{r.exact}</td>
+                    <td className={`${td} pr-5 text-[#15803D]`}>{r.error}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Industries ---------------- */
+
+function Industries() {
+  return (
+    <section id="industries" className="shell py-20 md:py-24">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <h2 className={h2}>Built for structural work.</h2>
+        <Link href="/industries" className="font-medium text-accent hover:underline">All industries →</Link>
+      </div>
+      <ul className="mt-10 grid border-t border-rule md:grid-cols-2 md:gap-x-8 lg:grid-cols-3">
+        {homeIndustries.map((ind) => (
+          <li key={ind.name} className="flex items-center justify-between border-b border-rule py-[22px]">
+            <span className="text-[17px] font-medium">{ind.name}</span>
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-xs ${
+                ind.status === "Available" ? "bg-[#ECFDF3] text-[#15803D]" : "bg-[#FEF6E7] text-[#92400E]"
+              }`}
+            >
+              {ind.status}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* ---------------- Resources ---------------- */
+
+function Resources() {
+  return (
+    <section className="border-t border-rule-2">
+      <div className="shell py-20 md:py-24">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className={h2}>From the knowledge center</h2>
+          <Link href="/resources" className="font-medium text-accent hover:underline">All resources →</Link>
+        </div>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {featuredResources.map((r) => (
+            <Link
+              key={r.title}
+              href={r.href}
+              className="block rounded-[14px] border border-rule p-6 transition-colors hover:border-field hover:bg-subtle"
+            >
+              <div className="text-[13px] text-soft">{r.kind} · {r.minutes} min</div>
+              <h3 className="mt-3 text-[19px] font-semibold leading-[1.3]">{r.title}</h3>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- CTA ---------------- */
+
+function Cta() {
+  return (
+    <section className="shell pb-24">
+      <div className="flex flex-wrap items-center justify-between gap-8 rounded-[20px] bg-tint px-8 py-12 md:px-14 md:py-16">
+        <div>
+          <h2 className={h2}>See it on your own model.</h2>
+          <p className="mt-3 text-body">A 30-minute walkthrough with our team.</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/contact" className={btnDark}>Request a demo</Link>
+          <Link href="/contact" className={btnLight}>Contact sales</Link>
+        </div>
+      </div>
+    </section>
   );
 }

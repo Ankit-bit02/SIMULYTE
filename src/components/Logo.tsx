@@ -1,14 +1,18 @@
-import Link from "next/link";
 import { site } from "@/config/site";
 
-export function Logo({ size = 30 }: { size?: number }) {
+export function Logo({ className = "", size = 22 }: { className?: string; size?: number }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5 text-white no-underline" aria-label={`${site.name} home`}>
-      <svg width={size} height={size} viewBox="0 0 30 30" aria-hidden="true">
-        <rect x="2.5" y="2.5" width="25" height="25" rx="6" fill="#2f6bff" />
-        <path d="M8 22V8M15 22V8M22 22V8M8 8H22M8 15H22M8 22L22 8" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+    <span className={`inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[0.06em] text-fg ${className}`}>
+      <svg width={size} height={size} viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="20" height="20" rx="5" fill="#0B0D12" />
+        <path
+          d="M6 16V6M11 16V6M16 16V6M6 6H16M6 11H16M6 16L16 6"
+          stroke="#fff"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
       </svg>
-      <span className="font-display text-[19px] font-extrabold tracking-[0.04em]">{site.name}</span>
-    </Link>
+        {site.name}
+    </span>
   );
 }
