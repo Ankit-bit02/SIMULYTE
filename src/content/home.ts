@@ -2,25 +2,6 @@ export const hero = {
   title: ["Know how a structure behaves", "before it is built."],
   lead: "Finite element analysis for building frames, in the browser. Model, load, solve, and check every result.",
   tags: ["3D frame FEA", "Static · Modal · Seismic", "Checked against exact solutions"],
-  window: {
-    project: "Kathmandu Structural Lab",
-    tabs: ["Displacement", "Stress", "Mesh"],
-    image: { src: "/images/home/hero-frame.webp", width: 986, height: 991, alt: "Five-storey frame coloured by displacement" },
-    legend: [
-      { color: "#B4000E", value: "12.6" },
-      { color: "#FF5A00", value: "9.8" },
-      { color: "#F5D300", value: "7.0" },
-      { color: "#5EE38A", value: "4.2" },
-      { color: "#00B4F0", value: "1.4" },
-      { color: "#0A1E9C", value: "0.0" },
-    ],
-    kpis: [
-      { label: "Max displacement", value: "12.03", unit: "mm" },
-      { label: "Max stress", value: "7.65", unit: "MPa" },
-      { label: "Roof drift", value: "1/1431", unit: "" },
-      { label: "Solved in", value: "45", unit: "ms" },
-    ],
-  },
 };
 
 export const platform = {

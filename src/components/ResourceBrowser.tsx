@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Search } from "lucide-react";
 import { articles, categoryLabels, type ArticleCategory } from "@/content/articles";
 import { ArticleCard } from "./ArticleCard";
 
@@ -33,32 +34,51 @@ export function ResourceBrowser() {
 
   return (
     <>
-      <label className="grid max-w-[520px] gap-1.5 text-[15px] font-medium">
-        Search resources
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off"
-          placeholder="Stiffness matrix, modal, seismic…"
-          className="w-full rounded-xl border border-line bg-white px-3.5 py-3 text-base" />
-      </label>
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-6">
+        <div className="flex flex-wrap gap-1" role="group" aria-label="Filter by category">
+          {chips.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={category === id}
+              onClick={() => choose(id)}
+              className={`min-h-9 rounded-lg px-3.5 text-sm transition-colors ${
+                category === id ? "bg-chip font-medium text-fg" : "text-soft hover:text-fg"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
 
-      <div className="my-7 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-        {chips.map(([id, label]) => (
-          <button key={id} type="button" aria-pressed={category === id} onClick={() => choose(id)}
-            className={`min-h-10 rounded-full border px-4 text-sm font-medium transition-colors ${
-              category === id ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-ink"
-            }`}>
-            {label}
-          </button>
-        ))}
+        <label className="relative w-full sm:w-72">
+          <span className="sr-only">Search resources</span>
+          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            autoComplete="off"
+            placeholder="Search"
+            className="w-full rounded-lg border border-field bg-white py-2 pl-9 pr-3 text-[15px] outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20"
+          />
+        </label>
       </div>
 
+      <p className="mt-6 text-[13px] text-soft">
+        {list.length} {list.length === 1 ? "resource" : "resources"}
+      </p>
+
       {list.length ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((a) => <ArticleCard key={a.slug} a={a} />)}
         </div>
       ) : (
-        <p className="text-mute">No resources match that search. Try another word or choose All.</p>
+        <p className="mt-4 rounded-[14px] border border-dashed border-rule px-6 py-12 text-center text-body">
+          Nothing matches that search. Try another word or choose All.
+        </p>
       )}
-      <p className="mt-5 text-[13px] text-mute">All articles here are demonstration content written for this prototype.</p>
+      <p className="mt-8 text-[13px] text-soft">All articles here are demonstration content written for this prototype.</p>
     </>
   );
 }

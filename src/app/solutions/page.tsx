@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/ButtonLink";
+import { CtaPanel } from "@/components/CtaPanel";
 import { PageHero } from "@/components/PageHero";
 import { ResultViewer } from "@/components/ResultViewer";
 import { SeismicChart } from "@/components/SeismicChart";
 import { solutions } from "@/content/solutions";
+import { h2, sectionY } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Solutions",
@@ -13,62 +15,76 @@ export const metadata: Metadata = {
 
 export default function SolutionsPage() {
   return (
-    <main>
+    <>
       <PageHero title="Solutions" lead="How computational simulation answers specific engineering questions.">
         {solutions.map((s) => (
-          <a key={s.id} href={`#${s.id}`}
-            className="inline-flex min-h-10 items-center rounded-full border border-[#33455b] px-4 text-sm font-semibold text-white hover:border-white">
+          <a
+            key={s.id}
+            href={`#${s.id}`}
+            className="inline-flex min-h-9 items-center rounded-full border border-rule bg-white px-4 text-sm text-body transition-colors hover:border-fg hover:text-fg"
+          >
             {s.title}
           </a>
         ))}
       </PageHero>
 
-      {solutions.map((s, i) => (
-        <section key={s.id} id={s.id} className={`band scroll-mt-20 ${i % 2 ? "bg-white" : ""}`}>
-          <div className="wrap grid items-center gap-[clamp(28px,5vw,72px)] md:grid-cols-2">
-            <div className={i % 2 ? "md:order-2" : ""}>
-              <h2 className="text-[clamp(30px,4vw,52px)] font-bold">{s.title}</h2>
-              <p className="mt-4 max-w-[60ch] text-[19px]">{s.lead}</p>
-              <p className="mt-3 text-mute">{s.text}</p>
-              <ul className="mt-5 space-y-2">
-                {s.points.map((p) => (
-                  <li key={p} className="flex items-start gap-2.5">
-                    <Check size={18} className="mt-0.5 shrink-0 text-brand" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <ButtonLink href="/contact?tab=demo" className="mt-7">Request a demo</ButtonLink>
-            </div>
-
-            <figure className={i % 2 ? "md:order-1" : ""}>
-              <div className="h-[400px] overflow-hidden rounded-[18px] border border-night-line">
-                {s.visual.type === "seismic" ? (
-                  <SeismicChart />
-                ) : (
-                  <ResultViewer className="h-full" label={s.visual.label} scene={s.visual.scene} />
-                )}
+      {solutions.map((s, i) => {
+        const flip = i % 2 === 1;
+        return (
+          <section
+            key={s.id}
+            id={s.id}
+            className={`scroll-mt-20 ${flip ? "border-y border-rule-2 bg-subtle" : ""}`}
+          >
+            <div className={`shell grid items-center gap-12 md:gap-16 lg:grid-cols-2 ${sectionY}`}>
+              <div className={`min-w-0 ${flip ? "lg:order-2" : ""}`}>
+                <div className="font-mono text-[13px] text-accent">{String(i + 1).padStart(2, "0")}</div>
+                <h2 className={`mt-3 ${h2}`}>{s.title}</h2>
+                <p className="mt-4 max-w-[48ch] text-lg">{s.lead}</p>
+                <p className="mt-3 max-w-[56ch] text-[15px] text-body">{s.text}</p>
+                <ul className="mt-7 space-y-3 border-t border-rule pt-6 text-[15px]">
+                  {s.points.map((p) => (
+                    <li key={p} className="flex items-start gap-3">
+                      <Check size={17} className="mt-0.5 shrink-0 text-accent" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+                <ButtonLink href="/contact?tab=demo" variant="secondary" className="mt-8">
+                  Request a demo
+                </ButtonLink>
               </div>
-              {s.visual.type === "seismic" && (
-                <figcaption className="mt-2.5 text-[13px] text-mute">
-                  Single oscillator, T = 0.9 s, 5% damping, under an illustrative ground motion with 0.25 g peak. Solved by Newmark integration.
-                </figcaption>
-              )}
-            </figure>
-          </div>
-        </section>
-      ))}
 
-      <section className="band bg-night text-center text-night-ink">
-        <div className="wrap max-w-[820px]">
-          <h2 className="text-[clamp(30px,4vw,52px)] font-bold">Have a specific engineering question?</h2>
-          <p className="mx-auto mt-3 max-w-[60ch] text-[19px] text-night-mute">Tell us what you need to analyse and we will show you how the platform handles it.</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <ButtonLink href="/contact?tab=demo" variant="light">Request a demo</ButtonLink>
-            <ButtonLink href="/contact" variant="outlineDark">Contact our team</ButtonLink>
-          </div>
-        </div>
-      </section>
-    </main>
+              <figure className={`min-w-0 ${flip ? "lg:order-1" : ""}`}>
+                {s.visual.type === "seismic" ? (
+                  <>
+                    <div className="h-[380px] overflow-hidden rounded-[14px] border border-rule bg-white md:h-[420px]">
+                      <SeismicChart theme="light" />
+                    </div>
+                    <figcaption className="mt-3 text-[13px] text-soft">
+                      Single oscillator, T = 0.9 s, 5% damping, illustrative ground motion with 0.25 g peak. Newmark integration.
+                    </figcaption>
+                  </>
+                ) : (
+                  <ResultViewer
+                    theme="light"
+                    className="h-[380px] rounded-[14px] border border-rule md:h-[420px]"
+                    label={s.visual.label}
+                    scene={s.visual.scene}
+                    autoRotate
+                    interactive
+                  />
+                )}
+              </figure>
+            </div>
+          </section>
+        );
+      })}
+
+      <CtaPanel
+        title="Have a specific engineering question?"
+        text="Tell us what you need to analyse and we'll show you how the platform handles it."
+      />
+    </>
   );
 }

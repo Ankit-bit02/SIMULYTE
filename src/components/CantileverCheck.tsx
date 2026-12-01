@@ -2,13 +2,14 @@
 
 import { useMemo, useState } from "react";
 import { sectionProps, solveFrame } from "@/lib/fem";
+import { h2 } from "@/lib/ui";
 
 const E = 25e9;
 const fields = [
-  { id: "L", label: "Length L (m)", step: 0.1, min: 0.5, max: 20 },
-  { id: "P", label: "Tip load P (kN)", step: 1, min: 0.1, max: 5000 },
-  { id: "b", label: "Width b (mm)", step: 10, min: 50, max: 2000 },
-  { id: "h", label: "Depth h (mm)", step: 10, min: 50, max: 3000 },
+  { id: "L", label: "Length L", unit: "m", step: 0.1, min: 0.5, max: 20 },
+  { id: "P", label: "Tip load P", unit: "kN", step: 1, min: 0.1, max: 5000 },
+  { id: "b", label: "Width b", unit: "mm", step: 10, min: 50, max: 2000 },
+  { id: "h", label: "Depth h", unit: "mm", step: 10, min: 50, max: 3000 },
 ] as const;
 type Key = (typeof fields)[number]["id"];
 
@@ -22,7 +23,7 @@ export function CantileverCheck() {
   const result = useMemo((): CheckResult => {
     const n = Object.fromEntries(fields.map((f) => [f.id, Number(v[f.id])])) as Record<Key, number>;
     const bad = fields.find((f) => !Number.isFinite(n[f.id]) || n[f.id] < f.min || n[f.id] > f.max);
-    if (bad) return { ok: false, error: `${bad.label} must be between ${bad.min} and ${bad.max}.` };
+    if (bad) return { ok: false, error: `${bad.label} must be between ${bad.min} and ${bad.max} ${bad.unit}.` };
 
     const L = n.L, P = n.P * 1000, b = n.b / 1000, h = n.h / 1000;
     const p = sectionProps(b, h, E, 0.2);
@@ -39,55 +40,69 @@ export function CantileverCheck() {
     }
   }, [v]);
 
-  const fmt = (x: number) => `${x.toFixed(4)} mm`;
+  const fmt = (x: number) => x.toFixed(4);
+
+  const rows: [string, string, string][] = [
+    ["Finite element solver", result.ok ? fmt(result.fe) : "—", "mm"],
+    ["Beam theory, PL³/3EI", result.ok ? fmt(result.exact) : "—", "mm"],
+  ];
 
   return (
-    <div className="grid items-start gap-[clamp(28px,5vw,72px)] md:grid-cols-2">
+    <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
       <div>
-        <h2 className="text-[clamp(30px,4vw,52px)] font-bold">Checked against exact answers</h2>
-        <p className="mt-4 text-[17px]">
-          For a cantilever with a tip load, beam theory gives the exact deflection δ = PL³ / 3EI. Change the inputs: the finite element
-          solver on this page assembles and solves the model, and you can compare the two numbers.
+        <h2 className={h2}>Checked against exact answers</h2>
+        <p className="mt-4 max-w-[52ch] text-body">
+          For a cantilever with a tip load, beam theory gives the exact deflection δ = PL³ / 3EI. Change the inputs and the solver
+          on this page re-runs the model, so you can compare the two numbers.
         </p>
-        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-4">
+        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5">
           {fields.map((f) => (
-            <label key={f.id} className="grid gap-1.5 text-[15px] font-medium">
-              {f.label}
-              <input type="number" inputMode="decimal" step={f.step} min={f.min} max={f.max} value={v[f.id]}
+            <label key={f.id} className="grid gap-1.5 text-sm font-medium">
+              <span>
+                {f.label} <span className="font-normal text-soft">({f.unit})</span>
+              </span>
+              <input
+                type="number"
+                inputMode="decimal"
+                step={f.step}
+                min={f.min}
+                max={f.max}
+                value={v[f.id]}
                 onChange={(e) => setV((s) => ({ ...s, [f.id]: e.target.value }))}
-                className="w-full rounded-xl border border-line bg-white px-3.5 py-3 text-base" />
+                className="w-full rounded-lg border border-field bg-white px-3.5 py-2.5 font-mono text-[15px] outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20"
+              />
             </label>
           ))}
         </div>
-        {!result.ok && <p role="alert" className="mt-3 text-[13px] text-red-700">{result.error}</p>}
+        {!result.ok && <p role="alert" className="mt-4 text-[13px] text-red-700">{result.error}</p>}
       </div>
 
-      <div className="rounded-[18px] border border-line bg-white p-[26px]">
-        <table className="w-full border-collapse text-[15px]">
-          <thead>
-            <tr>
-              <th className="border-b border-line py-3 text-left text-sm font-semibold text-mute">Quantity</th>
-              <th className="border-b border-line py-3 text-right text-sm font-semibold text-mute">Value</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td className="border-b border-line py-3">Finite element solver</td>
-              <td className="whitespace-nowrap border-b border-line py-3 text-right font-semibold">{result.ok ? fmt(result.fe) : "—"}</td>
-            </tr>
-            <tr>
-              <td className="border-b border-line py-3">Beam theory, PL³/3EI</td>
-              <td className="whitespace-nowrap border-b border-line py-3 text-right font-semibold">{result.ok ? fmt(result.exact) : "—"}</td>
-            </tr>
-            <tr>
-              <td className="py-3">Difference</td>
-              <td className="py-3 text-right font-semibold">
-                {result.ok ? (result.diff < 1e-6 ? "< 0.000001 %" : `${result.diff.toFixed(6)} %`) : "—"}
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <p className="mt-3 text-[13px] text-mute">E = 25 GPa. The frame element is exact for this case, so the two values agree to rounding error.</p>
+      <div className="overflow-hidden rounded-[14px] border border-rule bg-white">
+        <div className="flex items-center justify-between border-b border-rule-2 px-6 py-4">
+          <h3 className="font-semibold">Tip deflection</h3>
+          <span className="flex items-center gap-1.5 text-xs text-[#15803D]">
+            <span className="size-1.5 rounded-full bg-[#16A34A]" /> Live
+          </span>
+        </div>
+        <dl>
+          {rows.map(([k, val, u]) => (
+            <div key={k} className="flex items-baseline justify-between gap-4 border-b border-chip px-6 py-4">
+              <dt className="text-[15px] text-body">{k}</dt>
+              <dd className="font-mono text-xl">
+                {val} <span className="text-xs text-soft">{u}</span>
+              </dd>
+            </div>
+          ))}
+          <div className="flex items-baseline justify-between gap-4 px-6 py-4">
+            <dt className="text-[15px] text-body">Difference</dt>
+            <dd className={`font-mono text-xl ${result.ok ? "text-[#15803D]" : ""}`}>
+              {result.ok ? (result.diff < 1e-6 ? "< 0.000001 %" : `${result.diff.toFixed(6)} %`) : "—"}
+            </dd>
+          </div>
+        </dl>
+        <p className="border-t border-rule-2 bg-subtle px-6 py-3 text-[13px] text-soft">
+          E = 25 GPa. The frame element is exact for this case, so the values agree to rounding error.
+        </p>
       </div>
     </div>
   );

@@ -43,24 +43,49 @@ export function SolverPipeline() {
   }
 
   return (
-    <>
-      <div role="tablist" aria-label="Solver pipeline" onKeyDown={onKey}
-        className="mt-6 grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-7">
-        {steps.map((st, k) => (
-          <button key={st.name} role="tab" type="button" aria-selected={k === i} tabIndex={k === i ? 0 : -1} onClick={() => setI(k)}
-            className={`min-h-[76px] rounded-xl border p-3 text-left text-[13px] transition-colors ${k === i ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-ink"}`}>
-            <b className="mb-0.5 block font-display text-[15px]">{k + 1}. {st.name}</b>
-            {st.sub}
-          </button>
-        ))}
+    <div className="mt-10 overflow-hidden rounded-[14px] border border-rule bg-white">
+      <div
+        role="tablist"
+        aria-label="Solver pipeline"
+        onKeyDown={onKey}
+        className="grid grid-cols-2 border-b border-rule-2 sm:grid-cols-4 lg:grid-cols-7"
+      >
+        {steps.map((st, k) => {
+          const active = k === i;
+          return (
+            <button
+              key={st.name}
+              role="tab"
+              type="button"
+              aria-selected={active}
+              tabIndex={active ? 0 : -1}
+              onClick={() => setI(k)}
+              className={`relative px-4 py-4 text-left text-[13px] transition-colors ${
+                active ? "bg-tint text-fg" : "text-soft hover:bg-subtle hover:text-fg"
+              }`}
+            >
+              <span className={`block font-mono text-xs ${active ? "text-accent" : "text-faint"}`}>
+                {String(k + 1).padStart(2, "0")}
+              </span>
+              <span className="mt-1 block text-[15px] font-medium text-fg">{st.name}</span>
+              <span className="block">{st.sub}</span>
+              {active && <span className="absolute inset-x-0 bottom-0 h-0.5 bg-accent" />}
+            </button>
+          );
+        })}
       </div>
-      <div role="tabpanel" className="mt-4 rounded-[18px] border border-line bg-white p-[26px]">
-        <h3 className="text-[21px] font-bold">{i + 1}. {s.name}: {s.sub}</h3>
-        <p className="mt-2">{s.text}</p>
-        <div className="mt-4 overflow-x-auto whitespace-nowrap rounded-xl border border-line bg-paper px-5 py-4 font-[Cambria_Math,STIX_Two_Math,Georgia,serif] text-[19px]">
+
+      <div role="tabpanel" className="grid gap-6 p-6 md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
+        <div>
+          <h3 className="text-lg font-semibold">
+            {s.name} <span className="font-normal text-soft">· {s.sub}</span>
+          </h3>
+          <p className="mt-2 text-[15px] text-body">{s.text}</p>
+        </div>
+        <div className="overflow-x-auto whitespace-nowrap rounded-xl border border-rule-2 bg-subtle px-5 py-5 font-[Cambria_Math,STIX_Two_Math,Georgia,serif] text-[19px]">
           {s.eq}
         </div>
       </div>
-    </>
+    </div>
   );
 }

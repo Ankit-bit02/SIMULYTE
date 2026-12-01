@@ -13,42 +13,60 @@ export function PricingPlans() {
   return (
     <>
       <div className="flex justify-center">
-        <div role="group" aria-label="Billing period" className="mb-8 inline-flex gap-1 rounded-full border border-line bg-white p-1">
-          {[["Monthly", false], ["Annual, 2 months free", true]].map(([label, val]) => (
-            <button key={String(label)} type="button" aria-pressed={yearly === val} onClick={() => setYearly(val as boolean)}
-              className={`min-h-10 rounded-full px-[18px] text-sm font-semibold transition-colors ${yearly === val ? "bg-ink text-white" : "text-mute hover:text-ink"}`}>
+        <div role="group" aria-label="Billing period" className="mb-10 inline-flex gap-1 rounded-lg border border-rule bg-subtle p-1">
+          {([["Monthly", false], ["Annual · 2 months free", true]] as const).map(([label, val]) => (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={yearly === val}
+              onClick={() => setYearly(val)}
+              className={`min-h-9 rounded-md px-4 text-sm transition-colors ${
+                yearly === val ? "bg-white font-medium text-fg shadow-[0_1px_2px_rgba(16,24,40,.08)]" : "text-soft hover:text-fg"
+              }`}
+            >
               {label}
             </button>
           ))}
         </div>
       </div>
 
-      <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {plans.map((p) => {
           const v = yearly ? p.yearly : p.monthly;
           const price = v === null ? "Custom" : v === 0 ? "Free" : npr(v);
           const note = v === null || v === 0 ? p.note : yearly ? "per user per month, billed annually" : p.note;
-          const dark = p.highlight;
+          const hl = p.highlight;
           return (
-            <div key={p.name}
-              className={`flex flex-col rounded-[20px] border p-[26px] ${dark ? "border-night bg-night text-night-ink" : "border-line bg-white"}`}>
-              {dark && <span className="mb-3 self-start rounded-full bg-cyan px-2.5 py-0.5 text-xs font-semibold text-[#04202a]">Most popular</span>}
-              <h3 className="text-[21px] font-bold">{p.name}</h3>
-              <p className={dark ? "text-night-mute" : "text-mute"}>{p.audience}</p>
-              <p className="mt-2.5 whitespace-nowrap font-display text-[40px] font-extrabold tracking-[-0.03em]">{price}</p>
-              <p className={`min-h-[42px] text-sm ${dark ? "text-night-mute" : "text-mute"}`}>
+            <div
+              key={p.name}
+              className={`relative flex flex-col rounded-[14px] border bg-white p-6 ${
+                hl ? "border-fg shadow-[0_12px_32px_-12px_rgba(16,24,40,.18)]" : "border-rule"
+              }`}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-lg font-semibold">{p.name}</h3>
+                {hl && <span className="rounded-full bg-tint px-2.5 py-0.5 text-xs font-medium text-accent">Most popular</span>}
+              </div>
+              <p className="mt-1 text-sm text-soft">{p.audience}</p>
+
+              <p className="mt-6 whitespace-nowrap text-[32px] font-semibold leading-none tracking-[-0.03em]">{price}</p>
+              <p className="mt-2 min-h-[40px] text-[13px] text-soft">
                 {note}
                 {yearly && v ? <><br />{npr(v * 12)} per year</> : null}
               </p>
-              <ul className="my-5 flex-1 space-y-2.5">
+
+              <ul className="my-6 flex-1 space-y-2.5 border-t border-rule-2 pt-6">
                 {p.features.map((f) => (
                   <li key={f} className="flex items-start gap-2.5 text-[15px]">
-                    <Check size={17} className={`mt-0.5 shrink-0 ${dark ? "text-cyan" : "text-brand"}`} />
+                    <Check size={16} className="mt-1 shrink-0 text-accent" />
                     {f}
                   </li>
                 ))}
               </ul>
-              <ButtonLink href={p.cta.href} variant={dark ? "light" : "secondary"}>{p.cta.label}</ButtonLink>
+
+              <ButtonLink href={p.cta.href} variant={hl ? "primary" : "secondary"} className="w-full">
+                {p.cta.label}
+              </ButtonLink>
             </div>
           );
         })}

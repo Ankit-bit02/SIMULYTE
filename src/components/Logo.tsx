@@ -2,7 +2,7 @@ import { site } from "@/config/site";
 
 export function Logo({ className = "", size = 22 }: { className?: string; size?: number }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[0.06em] text-fg ${className}`}>
+    <span className={`flex items-center gap-2.5 text-[15px] font-semibold leading-none tracking-[0.06em] text-fg ${className}`}>
       <svg width={size} height={size} viewBox="0 0 22 22" aria-hidden="true">
         <rect x="1" y="1" width="20" height="20" rx="5" fill="#0B0D12" />
         <path

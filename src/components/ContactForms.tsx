@@ -14,12 +14,18 @@ type Status =
   | { state: "done"; reference: string; delivered: boolean }
   | { state: "error"; message: string };
 
-const input = "w-full rounded-xl border bg-white px-3.5 py-3 text-base";
+const input =
+  "w-full rounded-lg border bg-white px-3.5 py-2.5 text-[15px] outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20";
+const submitBtn =
+  "inline-flex min-h-11 items-center rounded-lg bg-fg px-5 text-[15px] font-medium text-white transition-colors hover:bg-black disabled:opacity-60";
 
 function Field({ id, label, required, error, children }: { id: string; label: string; required?: boolean; error?: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-1.5">
-      <label htmlFor={id} className="text-[15px] font-medium">{label}{required && " *"}</label>
+      <label htmlFor={id} className="text-sm font-medium">
+        {label}
+        {required && <span className="text-soft"> *</span>}
+      </label>
       {children}
       {error && <p id={`${id}-err`} className="text-[13px] text-red-700">{error}</p>}
     </div>
@@ -28,10 +34,16 @@ function Field({ id, label, required, error, children }: { id: string; label: st
 
 function Select({ id, value, onChange, options, error }: { id: string; value: string; onChange: (v: string) => void; options: string[]; error?: string }) {
   return (
-    <select id={id} value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined}
-      className={`${input} ${error ? "border-red-600" : "border-line"}`}>
+    <select
+      id={id}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      aria-invalid={!!error}
+      aria-describedby={error ? `${id}-err` : undefined}
+      className={`${input} ${error ? "border-red-600" : "border-field"} ${value ? "" : "text-soft"}`}
+    >
       <option value="">Choose…</option>
-      {options.map((o) => <option key={o}>{o}</option>)}
+      {options.map((o) => <option key={o} className="text-fg">{o}</option>)}
     </select>
   );
 }
@@ -50,17 +62,17 @@ async function submit(payload: ContactPayload | DemoPayload): Promise<{ ok: true
 function Result({ status, what }: { status: Status; what: string }) {
   if (status.state === "done") {
     return (
-      <div role="status" className="mt-4 rounded-xl border border-[#9fd8b6] bg-[#e3f4ea] px-4 py-3.5 text-[15px]">
-        <b>Your {what} was received and validated (reference {status.reference}).</b>
+      <div role="status" className="rounded-lg border border-[#BBE5CB] bg-[#ECFDF3] px-4 py-3.5 text-[15px] text-[#14532D]">
+        <b className="font-medium">Your {what} was received (reference <span className="font-mono">{status.reference}</span>).</b>
         <br />
         {status.delivered
           ? "Our team will reply within two working days."
-          : <>No email service is connected yet, so no one has been notified. Please also write to <b>{site.email}</b>.</>}
+          : <>No email service is connected yet, so no one has been notified. Please also write to <b className="font-medium">{site.email}</b>.</>}
       </div>
     );
   }
   if (status.state === "error") {
-    return <div role="alert" className="mt-4 rounded-xl border border-[#f2aaa3] bg-[#fde8e6] px-4 py-3.5 text-[15px]">{status.message}</div>;
+    return <div role="alert" className="rounded-lg border border-[#F5C2BC] bg-[#FEF2F1] px-4 py-3.5 text-[15px] text-[#7F1D1D]">{status.message}</div>;
   }
   return null;
 }
@@ -71,7 +83,7 @@ function ContactForm() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const set = (k: keyof ContactPayload) => (val: string) => { setV((s) => ({ ...s, [k]: val })); setErrors((e) => ({ ...e, [k]: "" })); };
-  const cls = (k: string) => `${input} ${errors[k] ? "border-red-600" : "border-line"}`;
+  const cls = (k: string) => `${input} ${errors[k] ? "border-red-600" : "border-field"}`;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -90,8 +102,8 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate className="grid gap-5">
+      <div className="grid gap-5 sm:grid-cols-2">
         <Field id="c_name" label="Full name" required error={errors.name}>
           <input id="c_name" autoComplete="name" value={v.name} onChange={(e) => set("name")(e.target.value)} aria-invalid={!!errors.name} className={cls("name")} />
         </Field>
@@ -115,8 +127,7 @@ function ContactForm() {
         <textarea id="c_message" rows={6} value={v.message} onChange={(e) => set("message")(e.target.value)} aria-invalid={!!errors.message} className={cls("message")} />
       </Field>
       <div>
-        <button type="submit" disabled={status.state === "sending"}
-          className="inline-flex min-h-[46px] items-center rounded-full bg-ink px-[22px] text-[15px] font-semibold text-white hover:bg-[#2a2d33] disabled:opacity-60">
+        <button type="submit" disabled={status.state === "sending"} className={submitBtn}>
           {status.state === "sending" ? "Sending…" : "Send message"}
         </button>
       </div>
@@ -131,7 +142,7 @@ function DemoForm() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const set = (k: keyof DemoPayload) => (val: string) => { setV((s) => ({ ...s, [k]: val })); setErrors((e) => ({ ...e, [k]: "" })); };
-  const cls = (k: string) => `${input} ${errors[k] ? "border-red-600" : "border-line"}`;
+  const cls = (k: string) => `${input} ${errors[k] ? "border-red-600" : "border-field"}`;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -150,8 +161,8 @@ function DemoForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate className="grid gap-5">
+      <div className="grid gap-5 sm:grid-cols-2">
         <Field id="d_name" label="Name" required error={errors.name}>
           <input id="d_name" autoComplete="name" value={v.name} onChange={(e) => set("name")(e.target.value)} aria-invalid={!!errors.name} className={cls("name")} />
         </Field>
@@ -173,11 +184,10 @@ function DemoForm() {
       </div>
       <Field id="d_requirements" label="Additional requirements">
         <textarea id="d_requirements" rows={5} value={v.requirements} onChange={(e) => set("requirements")(e.target.value)}
-          placeholder="Building type, model size, analysis you need, preferred dates" className={cls("requirements")} />
+          placeholder="Building type, model size, analysis you need, preferred dates" className={`${cls("requirements")} placeholder:text-faint`} />
       </Field>
       <div>
-        <button type="submit" disabled={status.state === "sending"}
-          className="inline-flex min-h-[46px] items-center rounded-full bg-ink px-[22px] text-[15px] font-semibold text-white hover:bg-[#2a2d33] disabled:opacity-60">
+        <button type="submit" disabled={status.state === "sending"} className={submitBtn}>
           {status.state === "sending" ? "Sending…" : "Request demo"}
         </button>
       </div>
@@ -197,10 +207,18 @@ export function ContactForms() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Form type" className="mb-6 flex gap-1 border-b border-line">
-        {[["Contact us", false], ["Request a demo", true]].map(([label, isDemo]) => (
-          <button key={String(label)} role="tab" type="button" aria-selected={demo === isDemo} onClick={() => tab(isDemo as boolean)}
-            className={`min-h-11 px-4 text-[15px] font-semibold ${demo === isDemo ? "text-ink shadow-[inset_0_-2px_0_var(--color-ink)]" : "text-mute hover:text-ink"}`}>
+      <div role="tablist" aria-label="Form type" className="mb-8 inline-flex gap-1 rounded-lg border border-rule bg-subtle p-1">
+        {([["Contact us", false], ["Request a demo", true]] as const).map(([label, isDemo]) => (
+          <button
+            key={label}
+            role="tab"
+            type="button"
+            aria-selected={demo === isDemo}
+            onClick={() => tab(isDemo)}
+            className={`min-h-9 rounded-md px-4 text-sm transition-colors ${
+              demo === isDemo ? "bg-white font-medium text-fg shadow-[0_1px_2px_rgba(16,24,40,.08)]" : "text-soft hover:text-fg"
+            }`}
+          >
             {label}
           </button>
         ))}

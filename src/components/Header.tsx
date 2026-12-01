@@ -15,11 +15,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-rule bg-white/90 backdrop-blur-md">
       <nav aria-label="Main" className="shell flex h-[68px] items-center gap-10">
-        <Link href="/" aria-label="Home" onClick={close}>
+        <Link href="/" aria-label="Home" onClick={close} className="flex shrink-0 items-center">
           <Logo />
         </Link>
 
-        <div className="hidden flex-1 gap-7 text-sm lg:flex">
+        <div className="hidden flex-1 items-center gap-7 text-sm xl:flex">
           {mainNav.map((item) => {
             const active = isActive(item.href);
             return (
@@ -35,7 +35,7 @@ export function Header() {
           })}
         </div>
 
-        <div className="ml-auto hidden items-center gap-6 lg:flex">
+        <div className="ml-auto hidden items-center gap-6 xl:flex">
           <Link href="/contact" className="text-sm text-body transition-colors hover:text-fg">
             Contact
           </Link>
@@ -53,7 +53,7 @@ export function Header() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
-          className="ml-auto grid h-10 w-10 place-items-center rounded-lg border border-rule text-fg lg:hidden"
+          className="ml-auto grid h-10 w-10 place-items-center rounded-lg border border-rule text-fg xl:hidden"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -62,7 +62,7 @@ export function Header() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-rule bg-white lg:hidden">
+        <div id="mobile-menu" className="border-t border-rule bg-white xl:hidden">
           <div className="shell flex flex-col py-4">
             {mainNav.map((item) => (
               <Link

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HeroWindow } from "@/components/HeroWindow";
 import {
   hero,
   platform,
@@ -34,7 +35,6 @@ export default function HomePage() {
 /* ---------------- Hero ---------------- */
 
 function Hero() {
-  const w = hero.window;
   return (
     <section className="shell flex flex-wrap items-center gap-12 pb-24 pt-16 md:gap-14 md:pt-22">
       <div className="min-w-0 flex-[1.1_1_480px]">
@@ -52,72 +52,7 @@ function Hero() {
         </div>
       </div>
 
-      {/* product window */}
-      <div className="min-w-0 flex-[1.3_1_520px] overflow-hidden rounded-[14px] border border-[#E2E5EA] bg-white shadow-[0_1px_2px_rgba(16,24,40,.04),0_12px_32px_-12px_rgba(16,24,40,.12)]">
-        <div className="flex h-11 items-center gap-4 border-b border-rule-2 px-4 text-[13px]">
-          <span className="hidden font-medium sm:inline">{w.project}</span>
-          <span className="hidden text-faint sm:inline">/</span>
-          <div className="flex gap-1">
-            {w.tabs.map((t, i) => (
-              <span key={t} className={i === 0 ? "rounded-md bg-chip px-2.5 py-1 font-medium" : "px-2.5 py-1 text-soft"}>
-                {t}
-              </span>
-            ))}
-          </div>
-          <span className="ml-auto flex items-center gap-1.5 text-xs text-[#15803D]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
-            Solved
-          </span>
-        </div>
-
-        <div className="flex">
-          <div className="hidden w-12 flex-col items-center gap-3.5 border-r border-rule-2 py-3 text-faint sm:flex" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 21V9l9-6 9 6v12M9 21v-7h6v7" /></svg>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 4h16v16H4zM4 12h16M12 4v16" /></svg>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M12 3v14M6 11l6 6 6-6M4 21h16" /></svg>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2457F5" strokeWidth="1.6"><path d="M3 12c3-6 6-6 9 0s6 6 9 0" /></svg>
-          </div>
-
-          <div className="relative h-[340px] flex-1 bg-[#FCFDFE] bg-[linear-gradient(#EEF1F6_1px,transparent_1px),linear-gradient(90deg,#EEF1F6_1px,transparent_1px)] bg-[size:28px_28px] md:h-[440px]">
-            <div className="absolute inset-y-5 left-5 right-[110px] top-7">
-              <Image
-                src={w.image.src}
-                width={w.image.width}
-                height={w.image.height}
-                alt={w.image.alt}
-                priority
-                sizes="(min-width: 1024px) 520px, 80vw"
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <div className="absolute right-4 top-4 rounded-lg border border-rule bg-white px-3 py-2.5 font-mono text-[11px] text-body">
-              <div className="mb-1.5 font-sans font-medium text-fg">|u| mm</div>
-              <div className="grid grid-cols-[10px_auto] items-center gap-x-2 leading-4">
-                {w.legend.map((l) => (
-                  <div key={l.value} className="contents">
-                    <i className="h-4" style={{ background: l.color }} />
-                    <span>{l.value}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <dl className="grid grid-cols-2 border-t border-rule-2 md:grid-cols-4">
-          {w.kpis.map((k, i) => (
-            <div
-              key={k.label}
-              className={`px-4 py-3.5 ${i % 2 === 0 ? "border-r border-rule-2" : ""} ${i < 2 ? "border-b border-rule-2 md:border-b-0" : ""} ${i === 1 ? "md:border-r" : ""}`}
-            >
-              <dt className="text-xs text-soft">{k.label}</dt>
-              <dd className="mt-0.5 font-mono text-xl">
-                {k.value} {k.unit && <span className="text-xs text-soft">{k.unit}</span>}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+      <HeroWindow />
     </section>
   );
 }

@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 const variants = {
-  primary: "bg-ink text-white hover:bg-[#2a2d33]",
-  secondary: "border border-line bg-white text-ink hover:border-ink",
-  light: "bg-white text-ink hover:bg-[#dfe6ee]",
-  outlineDark: "border border-[#33455b] text-white hover:border-white",
+  primary: "bg-fg text-white hover:bg-black",
+  secondary: "border border-field bg-white text-fg hover:border-fg",
+  light: "border border-white bg-white text-fg hover:bg-chip",
+  outlineDark: "border border-field bg-white text-fg hover:border-fg",
 } as const;
 
 export function ButtonLink({
@@ -13,7 +13,7 @@ export function ButtonLink({
   return (
     <Link
       href={href}
-      className={`inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-[22px] text-[15px] font-semibold transition-colors ${variants[variant]} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 text-[15px] font-medium transition-colors ${variants[variant]} ${className}`}
     >
       {children}
     </Link>

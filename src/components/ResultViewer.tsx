@@ -26,6 +26,7 @@ interface Props {
   interactive?: boolean;
   legend?: boolean;
   className?: string;
+  theme?: "dark" | "light";
 }
 
 const LEGEND_TITLE: Record<string, [string, string]> = {
@@ -90,17 +91,18 @@ function LoadArrows({ origins }: { origins: Vec3[] }) {
   return <primitive object={group} />;
 }
 
-function BuildingObject({ sim, scene }: { sim: SimResults; scene: Extract<ViewerScene, { kind: "building" }> }) {
+function BuildingObject({ sim, scene, light }: { sim: SimResults; scene: Extract<ViewerScene, { kind: "building" }>; light?: boolean }) {
   const data = useMemo(
     () => buildingMesh(sim.main, { mode: scene.mode, deform: scene.deform, meshLines: scene.meshLines || scene.mode === "mesh" }),
     [sim, scene.mode, scene.deform, scene.meshLines],
   );
   const mesh = scene.mode === "mesh";
+  const meshColor = light ? "#5b6b80" : "#9fb3c8";
   return (
     <>
       <Surface positions={data.positions} colors={data.colors} />
-      <Lines positions={data.lines} color={mesh ? "#9fb3c8" : "#05080d"} opacity={mesh ? 0.55 : 0.32} />
-      {scene.ghost && <Lines positions={data.ghost} color="#ffffff" opacity={0.18} />}
+      <Lines positions={data.lines} color={mesh ? meshColor : "#05080d"} opacity={mesh ? 0.55 : 0.32} />
+      {scene.ghost && <Lines positions={data.ghost} color={light ? "#0b0d12" : "#ffffff"} opacity={0.18} />}
       {scene.nodes && <Instances points={data.nodes} kind="node" />}
       {scene.supports && <Instances points={data.supports} kind="support" />}
       {scene.loads && <LoadArrows origins={data.loadOrigins} />}
@@ -149,17 +151,40 @@ function PlateObject({ sim, field }: { sim: SimResults; field: "stress" | "defle
   );
 }
 
+/* ---------- light legend ---------- */
+
+const JET = ["#0A1E9C", "#00B4F0", "#5EE38A", "#F5D300", "#FF5A00", "#B4000E"];
+
+function LightLegend({ title, unit, range }: { title: string; unit: string; range: [number, number] }) {
+  const f = (v: number) => (Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2));
+  return (
+    <div className="pointer-events-none absolute right-4 top-4 rounded-lg border border-rule bg-white/95 px-3 py-2.5 text-[11px] text-body">
+      <div className="mb-2 font-medium text-fg">
+        {title} <span className="font-normal text-soft">{unit}</span>
+      </div>
+      <div className="h-1.5 w-36 rounded-full" style={{ background: `linear-gradient(90deg, ${JET.join(",")})` }} />
+      <div className="mt-1 flex justify-between font-mono">
+        <span>{f(range[0])}</span>
+        <span>{f((range[0] + range[1]) / 2)}</span>
+        <span>{f(range[1])}</span>
+      </div>
+    </div>
+  );
+}
+
 /* ---------- viewer ---------- */
 
 export function ResultViewer({
   scene, label, yaw = -0.72, pitch = 0.36, distance, fov = 32,
-  autoRotate = false, interactive = false, legend = true, className = "",
+  autoRotate = false, interactive = false, legend = true, className = "", theme = "dark",
 }: Props) {
   const sim = useSimResults();
   const reduced = useReducedMotion();
+  const light = theme === "light";
+  const bg = light ? "bg-[#FCFDFE]" : "bg-night";
 
   if (!sim) {
-    return <div className={`relative bg-night ${className}`} role="img" aria-label={label} />;
+    return <div className={`relative ${bg} ${className}`} role="img" aria-label={label} />;
   }
 
   const isPlate = scene.kind === "plate";
@@ -186,7 +211,7 @@ export function ResultViewer({
   const rotate = autoRotate && !reduced;
 
   return (
-    <div className={`relative overflow-hidden bg-night ${className}`} role="img" aria-label={label}>
+    <div className={`relative overflow-hidden ${bg} ${className}`} role="img" aria-label={label}>
       <Canvas
         linear
         flat
@@ -195,15 +220,22 @@ export function ResultViewer({
         camera={{ fov, position: camPos, near: 0.05, far: 500 }}
         style={{ position: "absolute", inset: 0, cursor: interactive ? "grab" : "default" }}
       >
-        <color attach="background" args={["#070b12"]} />
-        <fog attach="fog" args={["#070b12", isPlate ? 4 : S * 1.4, isPlate ? 9 : S * 3.6]} />
-        <hemisphereLight args={["#dde8ff", "#0b1018", 2.4]} />
-        <ambientLight intensity={0.9} />
-        <directionalLight position={[25, 40, 30]} intensity={2.4} />
+        {!light && <color attach="background" args={["#070b12"]} />}
+        {!light && <fog attach="fog" args={["#070b12", isPlate ? 4 : S * 1.4, isPlate ? 9 : S * 3.6]} />}
+        <hemisphereLight args={light ? ["#ffffff", "#c9d3e0", 2.2] : ["#dde8ff", "#0b1018", 2.4]} />
+        <ambientLight intensity={light ? 1.1 : 0.9} />
+        <directionalLight position={[25, 40, 30]} intensity={light ? 2 : 2.4} />
         <directionalLight position={[-30, 10, -20]} intensity={0.8} color="#8fb4ff" />
-        {!isPlate && <gridHelper args={[scene.kind === "compare" ? 80 : 60, 40, "#1d3a5c", "#101b2a"]} position={[0, -0.01, 0]} />}
+        {!isPlate && (
+          <gridHelper
+            args={light
+              ? [scene.kind === "compare" ? 80 : 60, 40, "#D3DAE5", "#E9EDF3"]
+              : [scene.kind === "compare" ? 80 : 60, 40, "#1d3a5c", "#101b2a"]}
+            position={[0, -0.01, 0]}
+          />
+        )}
 
-        {scene.kind === "building" && <BuildingObject sim={sim} scene={scene} />}
+        {scene.kind === "building" && <BuildingObject sim={sim} scene={scene} light={light} />}
         {scene.kind === "compare" && <CompareObject sim={sim} />}
         {scene.kind === "plate" && <PlateObject sim={sim} field={scene.field} />}
 
@@ -219,9 +251,9 @@ export function ResultViewer({
         />
       </Canvas>
 
-      {leg && <ColorLegend {...leg} />}
+      {leg && (light ? <LightLegend {...leg} /> : <ColorLegend {...leg} />)}
       {scene.kind === "compare" && (
-        <div className="pointer-events-none absolute bottom-3 left-0 right-0 flex justify-around text-xs font-semibold text-night-ink">
+        <div className={`pointer-events-none absolute bottom-3 left-0 right-0 flex justify-around text-xs font-medium ${light ? "text-body" : "text-night-ink"}`}>
           <span>450 mm columns</span>
           <span>350 mm columns</span>
         </div>
