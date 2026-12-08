@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { CtaPanel } from "@/components/CtaPanel";
 import { PageHero } from "@/components/PageHero";
 import { industries } from "@/content/industries";
-import { altBand, h2, sectionY } from "@/lib/ui";
+import { altBand, h2, sectionY, stepNum } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Industries",
@@ -103,8 +103,9 @@ export default function IndustriesPage() {
           <ol className="mt-11 grid grid-cols-2 border-t border-rule sm:grid-cols-3 lg:grid-cols-5">
             {workflow.map((w, i) => (
               <li key={w.title} className="pr-6 pt-6">
-                <div className="font-mono text-[13px] text-accent">
-                  {String(i + 1).padStart(2, "0")} · {w.title}
+                <div className="flex items-center gap-3">
+                  <span className={stepNum}>{i + 1}</span>
+                  <h3 className="font-semibold">{w.title}</h3>
                 </div>
                 <p className="mt-2.5 text-[15px] text-body">{w.text}</p>
               </li>
@@ -117,8 +118,8 @@ export default function IndustriesPage() {
         title="Working in a field we haven't listed?"
         text="Tell us about your structures and loads. We'll say plainly what the platform can and cannot do for you today."
       >
-        <ButtonLink href="/contact">Contact our team</ButtonLink>
-        <ButtonLink href="/products#roadmap" variant="secondary">See the roadmap</ButtonLink>
+        <ButtonLink href="/contact" variant="mint">Contact our team</ButtonLink>
+        <ButtonLink href="/products#roadmap" variant="onDark">See the roadmap</ButtonLink>
       </CtaPanel>
     </>
   );

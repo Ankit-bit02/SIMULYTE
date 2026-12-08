@@ -6,7 +6,7 @@ import { ResultViewer } from "@/components/ResultViewer";
 import { ScreenCarousel } from "@/components/ScreenCarousel";
 import { StatusTag } from "@/components/StatusTag";
 import { analysisTypes, capabilities, formats, productWorkflow, requirements, roadmap, specs } from "@/content/products";
-import { altBand, card, h2, sectionLead, sectionY } from "@/lib/ui";
+import { altBand, card, h2, sectionLead, sectionY, stepNum } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Structural Simulation Platform",
@@ -100,8 +100,9 @@ export default function ProductsPage() {
           <ol className="mt-11 grid border-t border-rule sm:grid-cols-2 lg:grid-cols-4">
             {productWorkflow.map(([k, v], i) => (
               <li key={k} className="border-b border-rule py-6 pr-6">
-                <div className="font-mono text-[13px] text-accent">
-                  {String(i + 1).padStart(2, "0")} · {k}
+                <div className="flex items-center gap-3">
+                  <span className={stepNum}>{i + 1}</span>
+                  <h3 className="font-semibold">{k}</h3>
                 </div>
                 <p className="mt-2.5 text-[15px] text-body">{v.charAt(0).toUpperCase() + v.slice(1)}</p>
               </li>

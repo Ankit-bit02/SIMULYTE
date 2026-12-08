@@ -3,7 +3,7 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { CtaPanel } from "@/components/CtaPanel";
 import { PageHero } from "@/components/PageHero";
 import { ResultViewer } from "@/components/ResultViewer";
-import { altBand, card, h2, sectionLead, sectionY } from "@/lib/ui";
+import { altBand, card, h2, sectionLead, sectionY, stepNum } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -71,7 +71,7 @@ export default function AboutPage() {
             ["Vision", "Become an internationally recognised provider of engineering simulation technology."],
           ].map(([t, d]) => (
             <div key={t} className={`${card} p-6`}>
-              <div className="font-mono text-[13px] text-accent">{t}</div>
+              <h3 className="text-sm font-semibold text-navy">{t}</h3>
               <p className="mt-2 text-lg leading-snug">{d}</p>
             </div>
           ))}
@@ -101,7 +101,7 @@ export default function AboutPage() {
           <ol className="mt-8 border-t border-rule">
             {approach.map(([t, d], i) => (
               <li key={t} className="flex gap-5 border-b border-rule py-5">
-                <span className="font-mono text-[13px] text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className={stepNum}>{i + 1}</span>
                 <div>
                   <h3 className="font-semibold">{t}</h3>
                   <p className="mt-1 text-[15px] text-body">{d}</p>
@@ -143,8 +143,8 @@ export default function AboutPage() {
         title="Want to work with us?"
         text="We're looking for partner universities, pilot users and engineers who want better analysis tools."
       >
-        <ButtonLink href="/contact">Contact us</ButtonLink>
-        <ButtonLink href="/contact?tab=demo" variant="secondary">Request a demo</ButtonLink>
+        <ButtonLink href="/contact" variant="mint">Contact us</ButtonLink>
+        <ButtonLink href="/contact?tab=demo" variant="onDark">Request a demo</ButtonLink>
       </CtaPanel>
     </>
   );

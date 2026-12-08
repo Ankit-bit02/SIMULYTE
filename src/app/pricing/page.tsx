@@ -106,8 +106,8 @@ export default function PricingPage() {
       </section>
 
       <CtaPanel title="Need a licence for a whole department?" text="We'll shape a plan around your course, firm or institution.">
-        <ButtonLink href="/contact">Talk to sales</ButtonLink>
-        <ButtonLink href="/contact?tab=demo" variant="secondary">Request a demo</ButtonLink>
+        <ButtonLink href="/contact" variant="mint">Talk to sales</ButtonLink>
+        <ButtonLink href="/contact?tab=demo" variant="onDark">Request a demo</ButtonLink>
       </CtaPanel>
     </>
   );

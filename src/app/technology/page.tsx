@@ -134,10 +134,9 @@ export default function TechnologyPage() {
         <h2 className={h2}>Research and development</h2>
         <p className={sectionLead}>Our research direction, in the order we plan to work on it.</p>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {research.map(([t, d], i) => (
+          {research.map(([t, d]) => (
             <article key={t} className={`${card} p-6`}>
-              <div className="font-mono text-[13px] text-accent">{String(i + 1).padStart(2, "0")}</div>
-              <h3 className="mt-3 text-lg font-semibold">{t}</h3>
+              <h3 className="text-lg font-semibold">{t}</h3>
               <p className="mt-1.5 text-[15px] text-body">{d}</p>
             </article>
           ))}

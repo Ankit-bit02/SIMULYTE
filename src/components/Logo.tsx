@@ -1,18 +1,24 @@
 import { site } from "@/config/site";
 
-export function Logo({ className = "", size = 22 }: { className?: string; size?: number }) {
+export function Logo({ className = "", size = 26, onDark = false }: { className?: string; size?: number; onDark?: boolean }) {
   return (
-    <span className={`flex items-center gap-2.5 text-[15px] font-semibold leading-none tracking-[0.06em] text-fg ${className}`}>
-      <svg width={size} height={size} viewBox="0 0 22 22" aria-hidden="true">
-        <rect x="1" y="1" width="20" height="20" rx="5" fill="#0B0D12" />
-        <path
-          d="M6 16V6M11 16V6M16 16V6M6 6H16M6 11H16M6 16L16 6"
-          stroke="#fff"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
+    <span
+      className={`inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[16px] font-bold tracking-[0.06em] ${
+        onDark ? "text-white" : "text-navy"
+      } ${className}`}
+    >
+      <svg width={size} height={size} viewBox="0 0 26 26" aria-hidden="true">
+        <defs>
+          <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#013B70" />
+            <stop offset="1" stopColor="#0077B2" />
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="24" height="24" rx="7" fill="url(#logo-g)" />
+        <path d="M7.5 18.5V7.5M13 18.5V7.5M18.5 18.5V7.5M7.5 7.5H18.5M7.5 13H18.5M7.5 18.5L18.5 7.5" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="18.5" cy="7.5" r="2.2" fill="#7CE495" />
       </svg>
-        {site.name}
+      {site.name}
     </span>
   );
 }

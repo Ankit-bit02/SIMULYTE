@@ -38,8 +38,7 @@ export default function SolutionsPage() {
           >
             <div className={`shell grid items-center gap-12 md:gap-16 lg:grid-cols-2 ${sectionY}`}>
               <div className={`min-w-0 ${flip ? "lg:order-2" : ""}`}>
-                <div className="font-mono text-[13px] text-accent">{String(i + 1).padStart(2, "0")}</div>
-                <h2 className={`mt-3 ${h2}`}>{s.title}</h2>
+                <h2 className={h2}>{s.title}</h2>
                 <p className="mt-4 max-w-[48ch] text-lg">{s.lead}</p>
                 <p className="mt-3 max-w-[56ch] text-[15px] text-body">{s.text}</p>
                 <ul className="mt-7 space-y-3 border-t border-rule pt-6 text-[15px]">

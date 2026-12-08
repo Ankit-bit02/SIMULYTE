@@ -1,50 +1,61 @@
 export const hero = {
-  title: ["Know how a structure behaves", "before it is built."],
-  lead: "Finite element analysis for building frames, in the browser. Model, load, solve, and check every result.",
-  tags: ["3D frame FEA", "Static · Modal · Seismic", "Checked against exact solutions"],
+  titleStart: "Know how a",
+  rotating: ["building", "school block", "hospital wing", "steel frame"],
+  titleEnd: "behaves before it is built.",
+  lead: "Model a frame, apply loads, solve in the browser, and check every number against the physics.",
+  video: { src: "/videos/hero-model.mp4", poster: "/videos/hero-model-poster.webp", width: 1280, height: 880 },
+  chips: [
+    { label: "Benchmarks", value: "0.000% error" },
+    { label: "Runs in", value: "your browser" },
+  ],
 };
 
-export const platform = {
-  title: "One workflow from model to answer.",
-  lead: "Build the frame, apply loads, solve. Every view below is a real solver result.",
-  cards: [
+export const methods = [
+  "3D frame elements",
+  "Linear static analysis",
+  "Modal analysis",
+  "Newmark time history",
+  "Kirchhoff plates · Navier series",
+  "Banded Cholesky solver",
+  "Equilibrium check on every run",
+  "Versioned model JSON",
+  "NBC 105:2020 seismic · in development",
+];
+
+export const workflow = {
+  title: "From a blank grid to a checked answer.",
+  lead: "Four steps on one model, with nothing hidden between the input and the result.",
+  steps: [
     {
+      n: "01",
       title: "Model",
-      text: "Frames from floors and spans. Every member editable.",
+      text: "Generate a frame from floors, bays and spans, then edit any member, section or support.",
+      facts: ["Frame generator", "Concrete and steel library", "Fixed, pinned and roller supports"],
       image: { src: "/images/home/platform-model.webp", width: 1200, height: 745, alt: "Two-storey industrial frame mesh with nodes and supports" },
     },
     {
+      n: "02",
       title: "Analyse",
-      text: "Static, modal and seismic time history.",
+      text: "Run static, modal or seismic time-history analysis. Every run checks that loads and reactions balance.",
+      facts: ["Static · Modal · Time history", "Solved in your browser", "Equilibrium check"],
       image: { src: "/images/home/platform-analyse.webp", width: 900, height: 858, alt: "Twelve-storey tower coloured by axial stress" },
     },
     {
+      n: "03",
       title: "Compare",
-      text: "Scenarios side by side, on one scale.",
+      text: "Save scenarios and compare them on one colour scale, so a thinner column is an honest comparison.",
+      facts: ["Shared colour scale", "Side-by-side views", "Peak values called out"],
       image: { src: "/images/home/platform-compare.webp", width: 1300, height: 738, alt: "Two eight-storey frames compared on one displacement scale" },
+    },
+    {
+      n: "04",
+      title: "Inspect",
+      text: "Read stress where it happens. Plates are solved exactly, and every contour has a legend in real units.",
+      facts: ["Von Mises stress", "Deflection in mm", "True peaks, never hidden"],
+      image: { src: "/images/home/plate-stress.webp", width: 1600, height: 900, alt: "Steel plate coloured by von Mises stress" },
     },
   ],
 };
-
-export const plate = {
-  title: "See stress where it happens.",
-  lead: "A 2.0 × 1.5 m steel plate under 20 kPa, solved exactly.",
-  image: { src: "/images/home/plate-stress.webp", width: 1600, height: 900, alt: "Steel plate coloured by von Mises stress" },
-  stats: [
-    { value: "131", unit: "MPa", label: "Peak von Mises stress" },
-    { value: "21.2", unit: "mm", label: "Centre deflection" },
-    { value: "3,185", unit: "", label: "Mesh nodes" },
-    { value: "100", unit: "", label: "Series terms" },
-  ],
-};
-
-export const steps = [
-  { title: "Model", text: "Generate or draw the frame." },
-  { title: "Configure", text: "Assign materials and supports." },
-  { title: "Simulate", text: "Apply loads and solve." },
-  { title: "Analyse", text: "Read stress, strain and drift." },
-  { title: "Optimise", text: "Compare and choose." },
-];
 
 export const verified = {
   title: "Results you can check.",
@@ -55,18 +66,3 @@ export const verified = {
     { name: "Fixed beam, uniform load", solver: "0.8640 mm", exact: "0.8640 mm", error: "0.000%" },
   ],
 };
-
-export const homeIndustries: { name: string; status: "Available" | "Planned" }[] = [
-  { name: "Civil and structural", status: "Available" },
-  { name: "Infrastructure", status: "Available" },
-  { name: "Research and education", status: "Available" },
-  { name: "Hydropower", status: "Planned" },
-  { name: "Geotechnical", status: "Planned" },
-  { name: "Mechanical", status: "Planned" },
-];
-
-export const featuredResources = [
-  { kind: "Article", minutes: 6, title: "What a stiffness matrix actually tells you", href: "/resources" },
-  { kind: "Tutorial", minutes: 8, title: "Your first frame analysis in five steps", href: "/resources" },
-  { kind: "Article", minutes: 5, title: "Why we verify against closed-form solutions", href: "/resources" },
-];

@@ -8,24 +8,22 @@ export function PageHero({
   aside?: React.ReactNode;      // right-hand visual
 }) {
   return (
-    <section className="border-b border-rule-2">
+    <section className="bg-sky-wash relative overflow-hidden">
+      <div aria-hidden="true" className="blueprint absolute inset-0 [mask-image:linear-gradient(180deg,#000,transparent_90%)]" />
       <div
-        className={`shell grid items-center gap-12 pb-20 pt-16 md:gap-14 md:pb-24 md:pt-22 ${
+        className={`shell relative grid items-center gap-12 pb-20 pt-16 md:gap-14 md:pb-24 md:pt-22 ${
           aside ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]" : ""
         }`}
       >
         <div className="min-w-0">
-          {badge && (
-            <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-rule bg-white px-3 py-1 text-[13px] text-body">
-              <i className="size-1.5 rounded-full bg-[#16A34A]" />
-              {badge}
-            </span>
-          )}
-          <h1 className="max-w-[18ch] text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] md:text-[44px]">
-            {title}
-          </h1>
-          <p className="mt-5 max-w-[52ch] text-lg text-body">{lead}</p>
-          {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+          <div className="overflow-hidden pb-1">
+            <h1 className="animate-rise max-w-[20ch] text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] text-fg md:text-[52px]">
+              {title}
+            </h1>
+          </div>
+          <p className="mt-5 max-w-[54ch] text-lg text-body md:text-xl">{lead}</p>
+          {badge && <p className="mt-3 text-sm text-soft">{badge}</p>}
+          {children && <div className="mt-9 flex flex-wrap gap-3">{children}</div>}
         </div>
         {aside && <div className="min-w-0">{aside}</div>}
       </div>

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { ContactForms } from "@/components/ContactForms";
 import { PageHero } from "@/components/PageHero";
 import { site } from "@/config/site";
-import { sectionY } from "@/lib/ui";
+import { sectionY, stepNum } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Contact and demo",
@@ -61,8 +61,8 @@ export default function ContactPage() {
           <h2 className="mt-12 text-lg font-semibold">What happens next</h2>
           <ol className="mt-4 border-t border-rule">
             {next.map((t, i) => (
-              <li key={t} className="flex gap-4 border-b border-rule py-3.5 text-[15px] text-body">
-                <span className="font-mono text-[13px] text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <li key={t} className="flex items-center gap-4 border-b border-rule py-3.5 text-[15px] text-body">
+                <span className={stepNum}>{i + 1}</span>
                 {t}
               </li>
             ))}

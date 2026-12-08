@@ -17,7 +17,7 @@ type Status =
 const input =
   "w-full rounded-lg border bg-white px-3.5 py-2.5 text-[15px] outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20";
 const submitBtn =
-  "inline-flex min-h-11 items-center rounded-lg bg-fg px-5 text-[15px] font-medium text-white transition-colors hover:bg-black disabled:opacity-60";
+  "inline-flex min-h-12 items-center rounded-full bg-navy px-6 text-[15px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(1,59,112,.8)] transition-colors hover:bg-[#02305c] disabled:opacity-60";
 
 function Field({ id, label, required, error, children }: { id: string; label: string; required?: boolean; error?: string; children: React.ReactNode }) {
   return (
