@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { site } from "@/config/site";
 
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
@@ -46,7 +47,7 @@ export function NewsletterForm() {
       {error && <p className="mt-2 text-[13px] text-[#ff9b91]">{error}</p>}
       {done && (
         <p role="status" className="mt-2 text-[13px] text-[#4ade80]">
-          Email is valid. The newsletter service is not connected yet, so you have not been subscribed.
+          Thanks. To confirm, send a short note to {site.email} and we&apos;ll add you to the list.
         </p>
       )}
     </form>

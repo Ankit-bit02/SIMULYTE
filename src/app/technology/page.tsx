@@ -8,18 +8,18 @@ import { altBand, card, h2, sectionLead, sectionY } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Technology",
-  description: "Finite element analysis, numerical solvers, physics-based modelling and scientific visualization behind the platform.",
+  description: "The finite element methods, solvers, NBC 105:2020 seismic analysis and verification behind SIMULYTE.",
 };
 
 const eq =
   "mt-5 overflow-x-auto whitespace-nowrap rounded-xl border border-rule-2 bg-subtle px-5 py-4 font-[Cambria_Math,STIX_Two_Math,Georgia,serif] text-[18px]";
 
 const research = [
-  ["Seismic analysis for Nepal", "Response spectrum analysis following NBC 105:2020, with published worked examples reproduced."],
-  ["Floor diaphragms and shells", "Rigid diaphragm constraints, then shell elements so slabs and walls carry stiffness."],
-  ["Nonlinear behaviour", "P-Δ effects, then material nonlinearity for pushover analysis."],
-  ["Faster solving", "Sparse direct solvers and compiled kernels for models with tens of thousands of DOFs."],
-  ["Verification at scale", "An open benchmark suite and cross-checks against independent solvers."],
+  ["Seismic analysis for Nepal", "Equivalent static and response spectrum analysis to NBC 105:2020, checked against published worked examples."],
+  ["Floor diaphragms and shells", "Rigid diaphragm constraints with a master node per floor, and shell elements so slabs and walls carry stiffness."],
+  ["Second-order effects", "P-Δ analysis that accounts for gravity load acting on the displaced frame."],
+  ["Design by strain compatibility", "Beam and column capacities from the IS 456 stress blocks, the same way an engineer works them by hand."],
+  ["Verification at scale", "A benchmark suite of closed-form and code examples that every release must pass."],
   ["Learning tools", "Interactive explanations that connect the equations to what students see."],
 ];
 
@@ -28,7 +28,7 @@ export default function TechnologyPage() {
     <>
       <PageHero
         title="The technology behind the results."
-        lead="Numerical methods, a tested solver and honest visualization. This page shows the equations the platform actually uses."
+        lead="Numerical methods, a tested solver and honest visualization. This page shows the equations SIMULYTE actually uses."
         aside={
           <ResultViewer
             theme="light"
@@ -132,7 +132,7 @@ export default function TechnologyPage() {
       {/* R&D */}
       <section id="rnd" className={`shell scroll-mt-20 ${sectionY}`}>
         <h2 className={h2}>Research and development</h2>
-        <p className={sectionLead}>Our research direction, in the order we plan to work on it.</p>
+        <p className={sectionLead}>The engineering work inside every release.</p>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {research.map(([t, d]) => (
             <article key={t} className={`${card} p-6`}>

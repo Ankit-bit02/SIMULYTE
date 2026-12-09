@@ -67,9 +67,6 @@ async function ArticleContent({ params }: Props) {
           {a.live ? <CaseStudyBody /> : a.body.map((p) => <p key={p} className="mt-5">{p}</p>)}
         </div>
 
-        <p className="mt-12 rounded-lg bg-subtle px-4 py-3 text-[13px] text-soft">
-          Demonstration content written for this prototype.
-        </p>
       </article>
 
       <section className={altBand}>

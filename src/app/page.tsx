@@ -6,7 +6,6 @@ import { CtaPanel } from "@/components/CtaPanel";
 import { HeroVideo } from "@/components/HeroVideo";
 import { MethodStrip } from "@/components/MethodStrip";
 import { RotatingWord } from "@/components/RotatingWord";
-import { StatusTag } from "@/components/StatusTag";
 import { WorkflowScroll } from "@/components/WorkflowScroll";
 import { articles, categoryLabels } from "@/content/articles";
 import { faq } from "@/content/faq";
@@ -151,13 +150,13 @@ const industryLook: Record<string, { icon: typeof Building2; bg: string }> = {
 };
 
 function Industries() {
-  const ordered = [...industries].sort((a, b) => (a.status === b.status ? 0 : a.status === "supported" ? -1 : 1));
+  const ordered = industries;
   return (
     <section id="industries" className={`shell ${sectionY}`}>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-[620px]">
-          <h2 className={h2}>Built for structural work, honest about the rest.</h2>
-          <p className={sectionLead}>What the platform does well today, and what is still on the roadmap.</p>
+          <h2 className={h2}>Built for the structures you work on.</h2>
+          <p className={sectionLead}>From multi-storey buildings to powerhouses, platforms and the classroom.</p>
         </div>
         <ButtonLink href="/industries" variant="secondary" arrow>
           All industries
@@ -179,7 +178,6 @@ function Industries() {
                 <span className="grid size-11 place-items-center rounded-xl bg-white text-navy shadow-[0_4px_12px_-6px_rgba(1,59,112,.35)]">
                   <Icon size={21} strokeWidth={1.7} />
                 </span>
-                <StatusTag status={ind.status === "supported" ? "available" : "planned"} />
               </div>
               <h3 className="mt-6 text-lg font-semibold">{ind.cardTitle}</h3>
               <p className="mt-2 flex-1 text-[15px] text-body">{ind.summary}</p>

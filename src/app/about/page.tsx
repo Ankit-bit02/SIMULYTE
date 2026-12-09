@@ -7,7 +7,7 @@ import { altBand, card, h2, sectionLead, sectionY, stepNum } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "About us",
-  description: "An early-stage engineering technology company in Kathmandu, making advanced structural simulation accessible.",
+  description: "Simulyte Pvt. Ltd. is an engineering technology company in Lalitpur, Nepal, making structural analysis and design software for engineers.",
 };
 
 const values: [string, string][] = [
@@ -20,16 +20,13 @@ const values: [string, string][] = [
 ];
 
 const roles: [string, string, string][] = [
-  ["CEO", "Founder and CEO", "Profile to be published"],
-  ["CM", "Computational mechanics lead", "Role being filled"],
-  ["SE", "Structural engineering advisor", "Role being filled"],
-  ["SW", "Software engineering lead", "Role being filled"],
+  ["AK", "Ankit Karna", "Founder and CEO"],
 ];
 
 const approach: [string, string][] = [
-  ["Software engineering", "A fast, reliable product that runs in the browser and scales to real models."],
+  ["Software engineering", "A fast, reliable product, in the browser and on the desktop, that scales to real buildings."],
   ["Numerical methods", "A correct solver: direct stiffness, eigen solvers and time integration, tested against exact answers."],
-  ["Structural engineering", "Workflows, units and outputs that match how engineers design and check structures."],
+  ["Structural engineering", "NBC 105, IS 456 and IS 13920 implemented clause by clause, with outputs that match how engineers design and check structures."],
 ];
 
 export default function AboutPage() {
@@ -37,7 +34,7 @@ export default function AboutPage() {
     <>
       <PageHero
         title="Making advanced engineering simulation accessible."
-        lead="An early-stage engineering technology company, starting in Kathmandu with international ambitions."
+        lead="Simulyte Pvt. Ltd. builds structural analysis and design software in Lalitpur, Nepal, for engineers at home and abroad."
         aside={
           <ResultViewer
             theme="light"
@@ -61,8 +58,9 @@ export default function AboutPage() {
           <h2 className={h2}>Our story</h2>
           <p className="mt-5 text-lg">Powerful simulation software already exists, but it is expensive, desktop-bound and hard to learn.</p>
           <p className="mt-3 text-body">
-            Many students, small consultancies and reviewers never get to use it. We started with one question: could a transparent,
-            tested structural solver run in a browser and still be trusted? The platform on this site is our answer in progress.
+            Many students, small consultancies and reviewers never get to use it, and few tools follow Nepal&apos;s own seismic code. We
+            built SIMULYTE to change that: a transparent, tested solver that takes a building from model to NBC 105:2020 analysis,
+            IS 456 design and a calculation report.
           </p>
         </div>
         <div className="grid gap-5">
@@ -113,8 +111,8 @@ export default function AboutPage() {
         <div id="careers" className={`${card} scroll-mt-24 p-6 md:p-8`}>
           <h2 className="text-2xl font-semibold tracking-[-0.02em]">Careers</h2>
           <p className="mt-3 text-body">
-            No positions are open yet. If you work in computational mechanics, structural engineering or scientific software, we&apos;d
-            like to hear from you.
+            We&apos;re always glad to hear from people who work in computational mechanics, structural engineering or scientific
+            software. Send us a note about what you&apos;d like to build.
           </p>
           <ButtonLink href="/contact" variant="secondary" className="mt-6">Get in touch</ButtonLink>
         </div>
@@ -124,11 +122,11 @@ export default function AboutPage() {
       <section id="team" className={`scroll-mt-20 ${altBand}`}>
         <div className={`shell ${sectionY}`}>
           <h2 className={h2}>Team</h2>
-          <p className={sectionLead}>Profiles will appear here as the company forms. These are the roles we are building around.</p>
+          <p className={sectionLead}>The people behind SIMULYTE.</p>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {roles.map(([initials, role, note]) => (
               <div key={role} className={`${card} p-6`}>
-                <div className="grid size-14 place-items-center rounded-full border border-dashed border-field bg-subtle font-mono text-sm text-soft">
+                <div className="grid size-14 place-items-center rounded-full bg-navy font-mono text-sm text-white">
                   {initials}
                 </div>
                 <h3 className="mt-5 font-semibold">{role}</h3>
@@ -141,7 +139,7 @@ export default function AboutPage() {
 
       <CtaPanel
         title="Want to work with us?"
-        text="We're looking for partner universities, pilot users and engineers who want better analysis tools."
+        text="We work with consultancies, universities and engineers who want better analysis and design tools."
       >
         <ButtonLink href="/contact" variant="mint">Contact us</ButtonLink>
         <ButtonLink href="/contact?tab=demo" variant="onDark">Request a demo</ButtonLink>

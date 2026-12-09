@@ -47,7 +47,7 @@ export function HeroVideo({
           loop
           playsInline
           preload="metadata"
-          aria-label="Product demo: a five-storey frame is modelled, loaded, solved, and coloured by displacement"
+          aria-label="Product demo: a four-storey house is set out on gridlines, framed, walled, loaded, shaken by an earthquake and checked for storey drift"
         >
           <source src={src} type="video/mp4" />
         </video>

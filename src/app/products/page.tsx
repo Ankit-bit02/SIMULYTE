@@ -4,25 +4,23 @@ import { CtaPanel } from "@/components/CtaPanel";
 import { PageHero } from "@/components/PageHero";
 import { ResultViewer } from "@/components/ResultViewer";
 import { ScreenCarousel } from "@/components/ScreenCarousel";
-import { StatusTag } from "@/components/StatusTag";
-import { analysisTypes, capabilities, formats, productWorkflow, requirements, roadmap, specs } from "@/content/products";
+import { analysisTypes, capabilities, codes, formats, productWorkflow, requirements, specs } from "@/content/products";
 import { altBand, card, h2, sectionLead, sectionY, stepNum } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Structural Simulation Platform",
-  description: "Browser-based finite element analysis for building frames: static, modal and seismic time history, with 3D results.",
+  description: "Structural analysis and RC design for buildings in Nepal: NBC 105:2020 seismic analysis, IS 456 and IS 13920 design, 3D results and calculation reports.",
 };
 
 export default function ProductsPage() {
-  const available = capabilities.filter((c) => c.status === "available");
-  const planned = capabilities.filter((c) => c.status !== "available");
+  const half = Math.ceil(capabilities.length / 2);
 
   return (
     <>
       <PageHero
-        badge="Early-stage platform"
+        badge="Version 1.0"
         title="Structural Simulation Platform"
-        lead="A browser-based finite element tool for building frames. Build a model, apply loads, solve, and inspect the response in 3D."
+        lead="Model a building, analyse it to NBC 105:2020, design every beam and column to IS 456 and IS 13920, and issue the calculation report. In the browser or on the desktop."
         aside={
           <ResultViewer
             theme="light"
@@ -45,16 +43,15 @@ export default function ProductsPage() {
       {/* Capabilities */}
       <section id="capabilities" className={`shell scroll-mt-20 ${sectionY}`}>
         <h2 className={h2}>Main capabilities</h2>
-        <p className={sectionLead}>What exists in the platform today, and what comes next.</p>
+        <p className={sectionLead}>Everything from the first gridline to the signed calculation report, in one tool.</p>
         <div className="mt-12 grid gap-5 lg:grid-cols-2">
           {[
-            { title: "Available now", items: available, status: "available" as const },
-            { title: "Planned", items: planned, status: "planned" as const },
+            { title: "Modelling and analysis", items: capabilities.slice(0, half) },
+            { title: "Design, results and output", items: capabilities.slice(half) },
           ].map((group) => (
             <div key={group.title} className={card}>
-              <div className="flex items-center justify-between border-b border-rule-2 px-6 py-4">
+              <div className="border-b border-rule-2 px-6 py-4">
                 <h3 className="font-semibold">{group.title}</h3>
-                <StatusTag status={group.status} />
               </div>
               <ul>
                 {group.items.map((c, i) => (
@@ -81,11 +78,11 @@ export default function ProductsPage() {
 
       {/* Analysis types */}
       <section id="analysis" className={`shell scroll-mt-20 ${sectionY}`}>
-        <h2 className={h2}>Supported analysis types</h2>
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <h2 className={h2}>Analysis and design</h2>
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {analysisTypes.map((a) => (
             <article key={a.name} className={`${card} p-6`}>
-              <StatusTag status={a.status} />
+              <span className="inline-block rounded-full bg-[#EEF3FF] px-2.5 py-0.5 text-xs font-medium text-accent">{a.tag}</span>
               <h3 className="mt-4 text-lg font-semibold">{a.name}</h3>
               <p className="mt-1.5 text-[15px] text-body">{a.text}</p>
             </article>
@@ -132,9 +129,6 @@ export default function ProductsPage() {
                   </div>
                 ))}
               </dl>
-              {title === "System requirements" && (
-                <p className="border-t border-rule-2 px-6 py-3 text-[13px] text-soft">Targets for the production release.</p>
-              )}
             </div>
           ))}
 
@@ -146,8 +140,7 @@ export default function ProductsPage() {
                   {formats.map((f, i) => (
                     <tr key={f.format} className={i < formats.length - 1 ? "border-b border-chip" : ""}>
                       <td className="px-6 py-3.5">{f.format}</td>
-                      <td className="px-6 py-3.5 text-soft">{f.use}</td>
-                      <td className="px-6 py-3.5 text-right"><StatusTag status={f.status} /></td>
+                      <td className="px-6 py-3.5 text-right text-soft">{f.use}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -157,20 +150,16 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* Roadmap */}
-      <section id="roadmap" className={`shell scroll-mt-20 ${sectionY}`}>
-        <h2 className={h2}>Product roadmap</h2>
-        <p className={sectionLead}>Each stage ships only after its verification gate passes.</p>
+      {/* Design codes */}
+      <section id="codes" className={`shell scroll-mt-20 ${sectionY}`}>
+        <h2 className={h2}>Design codes</h2>
+        <p className={sectionLead}>Each clause is implemented against worked examples and checked by the verification suite on every release.</p>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {roadmap.map((r) => (
-            <article
-              key={r.version}
-              className={`${card} p-6 ${r.status === "current" ? "border-accent/40 shadow-[inset_0_3px_0_#2457F5]" : ""}`}
-            >
-              <StatusTag status={r.status} />
-              <h3 className="mt-4 font-mono text-sm text-soft">{r.version}</h3>
-              <p className="mt-1 text-lg font-semibold">{r.theme}</p>
-              <p className="mt-2 text-[15px] text-body">{r.text}</p>
+          {codes.map((c) => (
+            <article key={c.code} className={`${card} p-6`}>
+              <h3 className="font-mono text-sm text-accent">{c.code}</h3>
+              <p className="mt-1 text-lg font-semibold">{c.title}</p>
+              <p className="mt-2 text-[15px] text-body">{c.text}</p>
             </article>
           ))}
         </div>

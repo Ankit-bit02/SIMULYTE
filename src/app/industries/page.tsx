@@ -9,20 +9,15 @@ import { altBand, h2, sectionY, stepNum } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Industries",
-  description: "Where physics-based structural simulation helps today, and which engineering disciplines are on the roadmap.",
+  description: "How SIMULYTE supports structural, infrastructure, hydropower, geotechnical, mechanical and academic work.",
 };
-
-const status = {
-  supported: ["Supported today", "bg-[#ECFDF3] text-[#15803D]"],
-  future: ["Partly supported, mostly future", "bg-[#FEF6E7] text-[#92400E]"],
-} as const;
 
 const workflow = [
   { title: "Model", text: "Build or generate the frame." },
   { title: "Configure", text: "Assign materials and supports." },
-  { title: "Load", text: "Apply the load case of interest." },
-  { title: "Inspect", text: "Run and read the results." },
-  { title: "Decide", text: "Compare alternatives and report." },
+  { title: "Load", text: "Apply the code load cases." },
+  { title: "Analyse", text: "Run and read the results." },
+  { title: "Design", text: "Design, compare and report." },
 ];
 
 const colHead = "text-[13px] font-medium text-soft";
@@ -33,7 +28,7 @@ export default function IndustriesPage() {
     <>
       <PageHero
         title="Industries"
-        lead="Where physics-based simulation helps, and what the platform supports today. A capability is marked available only when it exists."
+        lead="One verified solver, applied wherever structures carry load: from multi-storey buildings to powerhouses, platforms and the classroom."
       >
         {industries.map((ind) => (
           <a
@@ -48,7 +43,6 @@ export default function IndustriesPage() {
 
       <section className={`shell ${sectionY}`}>
         {industries.map((ind, i) => {
-          const [tag, cls] = status[ind.status];
           return (
             <article
               key={ind.slug}
@@ -58,8 +52,7 @@ export default function IndustriesPage() {
               }`}
             >
               <div className="min-w-0">
-                <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${cls}`}>{tag}</span>
-                <h2 className="mt-4 text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[30px]">{ind.name}</h2>
+                <h2 className=" text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[30px]">{ind.name}</h2>
                 <p className="mt-3 max-w-[42ch] text-body">{ind.summary}</p>
                 <Link href="/contact" className="mt-6 inline-block text-[15px] font-medium text-accent hover:underline">
                   Talk to us about {ind.name.toLowerCase()} →
@@ -116,10 +109,10 @@ export default function IndustriesPage() {
 
       <CtaPanel
         title="Working in a field we haven't listed?"
-        text="Tell us about your structures and loads. We'll say plainly what the platform can and cannot do for you today."
+        text="Tell us about your structures and loads, and we'll show you how SIMULYTE fits your work."
       >
         <ButtonLink href="/contact" variant="mint">Contact our team</ButtonLink>
-        <ButtonLink href="/products#roadmap" variant="onDark">See the roadmap</ButtonLink>
+        <ButtonLink href="/products" variant="onDark">See the product</ButtonLink>
       </CtaPanel>
     </>
   );

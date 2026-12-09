@@ -67,7 +67,7 @@ function Result({ status, what }: { status: Status; what: string }) {
         <br />
         {status.delivered
           ? "Our team will reply within two working days."
-          : <>No email service is connected yet, so no one has been notified. Please also write to <b className="font-medium">{site.email}</b>.</>}
+          : <>We couldn&apos;t forward it automatically, so please also email <b className="font-medium">{site.email}</b> to make sure it reaches us.</>}
       </div>
     );
   }
