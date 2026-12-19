@@ -1,53 +1,59 @@
-import type { ViewerScene } from "@/components/ResultViewer";
-
 export interface Solution {
   id: string;
   title: string;
   lead: string;
   text: string;
   points: string[];
-  visual: { type: "viewer"; scene: ViewerScene; label: string } | { type: "seismic" };
+  image: { src: string; alt: string };
 }
 
 export const solutions: Solution[] = [
   {
-    id: "structural",
-    title: "Structural analysis",
-    lead: "Understand how structural components respond to applied physical forces.",
-    text: "Apply gravity, point, member, lateral and wind loads, and see displacements, member forces, stresses and support reactions for every element. Equilibrium is checked on every run.",
-    points: ["Linear static analysis", "Member end forces and stresses", "Reaction forces with equilibrium check"],
-    visual: { type: "viewer", label: "Combined stress on the frame", scene: { kind: "building", mode: "stress", deform: 0.8 } },
-  },
-  {
     id: "seismic",
-    title: "Seismic analysis",
-    lead: "Study structural response under defined earthquake excitation.",
-    text: "Calculate natural periods and mode shapes, then apply a ground acceleration record and integrate the response over time. Results are educational, not a certified seismic design.",
-    points: ["Modal analysis with mass participation", "Linear time history by modal superposition", "Roof displacement and base shear over time"],
-    visual: { type: "seismic" },
+    title: "Earthquake design to NBC 105",
+    lead: "Know whether the building is safe in the design earthquake, and why.",
+    text: "Pick the city and the soil, and SIMULYTE applies NBC 105:2020: the period, base shear and storey forces, modal and response spectrum analysis, drift, torsion, soft storey and P-Δ. The answer comes first in plain words; every number behind it is one click away.",
+    points: ["Zone factor by city (NBC 105 Table 4-5)", "Equivalent static and response spectrum", "Drift, irregularity and stability checks"],
+    image: { src: "/images/app/seismic.webp", alt: "Bending moments in 3D beside the NBC 105 seismic panel" },
   },
   {
-    id: "material",
-    title: "Material analysis",
-    lead: "Explore how material properties change the physical response.",
-    text: "Change Young's modulus, density or cracked-section factors and rerun. Axial stress shows how columns carry gravity load down to the supports.",
-    points: ["Editable concrete and steel library", "Cracked and transformed sections", "Axial, bending and combined stress"],
-    visual: { type: "viewer", label: "Axial stress in the members", scene: { kind: "building", mode: "axial", deform: 0.4 } },
+    id: "rc",
+    title: "RC building design",
+    lead: "Every beam, column, joint and slab, designed and detailed.",
+    text: "Members are designed for all load combinations to IS 456 and detailed for ductility to IS 13920: strong columns and weak beams, joint shear, confining hoops, laps and anchorage. Whatever fails is red in 3D and listed with what to do about it, and auto-size can grow the members for you.",
+    points: ["IS 456 design and IS 13920 detailing", "Bars chosen, spaced and lapped", "Auto-sizing of failing members"],
+    image: { src: "/images/app/design-fix.webp", alt: "Failing joints shown in red, each with its fix" },
   },
   {
-    id: "optimization",
-    title: "Structural optimization",
-    lead: "Compare alternative configurations and their calculated performance.",
-    text: "Save each configuration as a scenario with its inputs and results, then compare peak stress, drift and reactions on a shared scale.",
-    points: ["Scenario saving with full inputs", "Side-by-side views on one scale", "Comparison tables and charts"],
-    visual: { type: "viewer", label: "Two column sizes compared on one stress scale", scene: { kind: "compare" } },
+    id: "walls",
+    title: "Taller buildings with walls and cores",
+    lead: "Apartments and offices that need more than a frame.",
+    text: "Add a lift core or shear walls, or use flat slabs with drop panels. The walls are designed in and out of plane, coupling beams are checked, and the share of earthquake force the walls take is compared with the system you chose.",
+    points: ["Shear walls, L-walls and lift cores", "Dual and wall systems (NBC 105)", "Flat slabs, punching shear and drop panels"],
+    image: { src: "/images/app/core.webp", alt: "Six-storey apartment with a concrete lift core" },
+  },
+  {
+    id: "steel",
+    title: "Steel buildings and sheds",
+    lead: "Warehouses, factories and steel floors on RC storeys.",
+    text: "Steel moment frames and braced frames are designed to IS 800, with connections, base plates and truss roofs. Wind on the walls and roof follows IS 875 Part 3, including uplift.",
+    points: ["IS 800 members and connections", "Bracing: X, chevron, V and single diagonal", "Truss roofs with IS 875 roof wind"],
+    image: { src: "/images/app/steel.webp", alt: "Steel warehouse with a truss roof" },
+  },
+  {
+    id: "drawings",
+    title: "Drawings and documents for site",
+    lead: "What the municipality, the checking engineer and the contractor need.",
+    text: "The full calculation report, A1 drawings with the foundation plan, column and beam details, slab and stair reinforcement, and the bar bending schedule. View and mark them up in the app, then download PDF or DXF.",
+    points: ["Calculation report with code clauses", "A1 drawings in PDF and DXF", "Bar bending schedule and quantities"],
+    image: { src: "/images/app/drawing-beams.webp", alt: "Beam details drawing sheet in the drawing viewer" },
   },
   {
     id: "education",
-    title: "Research and education",
-    lead: "An environment for engineering experimentation and computational learning.",
-    text: "See the mesh, the equations and the verification tests. Students can predict a result by hand and check it against the solver.",
-    points: ["Visible nodes, elements and DOFs", "Closed-form verification tests", "Step-by-step solver log"],
-    visual: { type: "viewer", label: "Finite element mesh with nodes and supports", scene: { kind: "building", mode: "mesh", nodes: true, supports: true } },
+    title: "Teaching and checking",
+    lead: "See how a building is designed, step by step.",
+    text: "A guided tour designs a house from scratch and explains each step with its formulas. Students and reviewers can follow every number to its clause, and compare the result with ETABS on the same building.",
+    points: ["Guided tour with concept cards", "Formulas and clauses in the report", "ETABS export and comparison"],
+    image: { src: "/images/app/analyse.webp", alt: "Plain-language earthquake verdicts" },
   },
 ];

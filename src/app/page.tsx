@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { ArrowUpRight, Building2, Factory, GraduationCap, Landmark, Mountain, Zap } from "lucide-react";
+import { ArrowUpRight, Building2, Factory, GraduationCap, HardHat, Landmark, School } from "lucide-react";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CountUp } from "@/components/CountUp";
 import { CtaPanel } from "@/components/CtaPanel";
 import { HeroVideo } from "@/components/HeroVideo";
 import { MethodStrip } from "@/components/MethodStrip";
 import { RotatingWord } from "@/components/RotatingWord";
-import { StatusTag } from "@/components/StatusTag";
 import { WorkflowScroll } from "@/components/WorkflowScroll";
 import { articles, categoryLabels } from "@/content/articles";
 import { faq } from "@/content/faq";
@@ -80,9 +79,9 @@ function Workflow() {
 /* ---------------- Verified (navy band) ---------------- */
 
 const stats = [
-  { value: 0, decimals: 3, suffix: "%", label: "Error against exact solutions" },
-  { value: 3, decimals: 0, suffix: "", label: "Analysis types: static, modal, time history" },
-  { value: 12, decimals: 0, suffix: "", label: "Degrees of freedom per frame element" },
+  { value: 22, decimals: 0, suffix: "", label: "Benchmarks with known answers" },
+  { value: 102, decimals: 0, suffix: "", label: "Values checked on every release" },
+  { value: 0.003, decimals: 3, suffix: "%", label: "Largest error in the analysis benchmarks" },
   { value: 100, decimals: 0, suffix: "%", label: "Runs with an equilibrium check" },
 ];
 
@@ -142,22 +141,21 @@ function Verified() {
 /* ---------------- Industries ---------------- */
 
 const industryLook: Record<string, { icon: typeof Building2; bg: string }> = {
-  civil: { icon: Building2, bg: "bg-[linear-gradient(160deg,#eaf4fb,#ffffff)]" },
-  infrastructure: { icon: Landmark, bg: "bg-[linear-gradient(160deg,#e8f6f0,#ffffff)]" },
+  consultancy: { icon: Building2, bg: "bg-[linear-gradient(160deg,#eaf4fb,#ffffff)]" },
+  municipality: { icon: Landmark, bg: "bg-[linear-gradient(160deg,#e8f6f0,#ffffff)]" },
+  contractor: { icon: HardHat, bg: "bg-[linear-gradient(160deg,#fdf3ea,#ffffff)]" },
+  public: { icon: School, bg: "bg-[linear-gradient(160deg,#f2f6fa,#ffffff)]" },
+  industrial: { icon: Factory, bg: "bg-[linear-gradient(160deg,#f3f1fa,#ffffff)]" },
   academic: { icon: GraduationCap, bg: "bg-[linear-gradient(160deg,#eef1fb,#ffffff)]" },
-  hydropower: { icon: Zap, bg: "bg-[linear-gradient(160deg,#f2f6fa,#ffffff)]" },
-  geotechnical: { icon: Mountain, bg: "bg-[linear-gradient(160deg,#fdf3ea,#ffffff)]" },
-  mechanical: { icon: Factory, bg: "bg-[linear-gradient(160deg,#f3f1fa,#ffffff)]" },
 };
 
 function Industries() {
-  const ordered = [...industries].sort((a, b) => (a.status === b.status ? 0 : a.status === "supported" ? -1 : 1));
   return (
     <section id="industries" className={`shell ${sectionY}`}>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-[620px]">
-          <h2 className={h2}>Built for structural work, honest about the rest.</h2>
-          <p className={sectionLead}>What the platform does well today, and what is still on the roadmap.</p>
+          <h2 className={h2}>Built for the people who design and check buildings.</h2>
+          <p className={sectionLead}>From one engineer&apos;s houses to a municipality&apos;s permit desk.</p>
         </div>
         <ButtonLink href="/industries" variant="secondary" arrow>
           All industries
@@ -165,8 +163,8 @@ function Industries() {
       </div>
 
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {ordered.map((ind) => {
-          const look = industryLook[ind.slug] ?? industryLook.civil;
+        {industries.map((ind) => {
+          const look = industryLook[ind.slug] ?? industryLook.consultancy;
           const Icon = look.icon;
           return (
             <Link
@@ -175,12 +173,9 @@ function Industries() {
               data-reveal
               className={`group flex flex-col rounded-2xl border border-rule p-6 transition-all duration-300 hover:-translate-y-1 hover:border-navy/20 hover:shadow-[0_20px_40px_-24px_rgba(1,59,112,.45)] ${look.bg}`}
             >
-              <div className="flex items-start justify-between">
-                <span className="grid size-11 place-items-center rounded-xl bg-white text-navy shadow-[0_4px_12px_-6px_rgba(1,59,112,.35)]">
-                  <Icon size={21} strokeWidth={1.7} />
-                </span>
-                <StatusTag status={ind.status === "supported" ? "available" : "planned"} />
-              </div>
+              <span className="grid size-11 place-items-center rounded-xl bg-white text-navy shadow-[0_4px_12px_-6px_rgba(1,59,112,.35)]">
+                <Icon size={21} strokeWidth={1.7} />
+              </span>
               <h3 className="mt-6 text-lg font-semibold">{ind.cardTitle}</h3>
               <p className="mt-2 flex-1 text-[15px] text-body">{ind.summary}</p>
               <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-navy">

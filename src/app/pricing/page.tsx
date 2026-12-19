@@ -4,19 +4,17 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { CtaPanel } from "@/components/CtaPanel";
 import { PageHero } from "@/components/PageHero";
 import { PricingPlans } from "@/components/PricingPlans";
-import { StatusTag } from "@/components/StatusTag";
 import { billingFaq, comparison, type Cell } from "@/content/pricing";
 import { altBand, h2, sectionY } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Plans and pricing",
-  description: "Plans for students, engineers, consultancies and institutions. Sample pricing for the prototype.",
+  description: "SIMULYTE plans for students, engineers, consultancies and institutions, in Nepalese rupees.",
 };
 
 function CellView({ v }: { v: Cell }) {
   if (v === true) return <Check size={17} className="mx-auto text-accent" aria-label="Included" />;
   if (v === false) return <Minus size={17} className="mx-auto text-faint" aria-label="Not included" />;
-  if (v === "planned") return <StatusTag status="planned" />;
   return <span className="text-body">{v}</span>;
 }
 
@@ -26,16 +24,16 @@ export default function PricingPage() {
   return (
     <>
       <PageHero
-        badge="Sample pricing, not final"
+        badge="Launch pricing"
         title="Plans for students, engineers and teams."
-        lead="Start free while you learn. Move to a paid plan when you analyse real projects."
+        lead="Start free while you learn. Move to a paid plan when you hand over real projects."
       />
 
       {/* Plans */}
       <section className={`shell ${sectionY}`}>
         <PricingPlans />
         <p className="mx-auto mt-8 max-w-[640px] text-center text-[13px] text-soft">
-          Prices in Nepalese rupees, excluding VAT. Sample prices for the prototype: no payments are taken and plans are not yet on sale.
+          Prices in Nepalese rupees, excluding VAT. Plans open with the public launch; contact us for early access.
         </p>
       </section>
 
@@ -75,7 +73,6 @@ export default function PricingPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-[13px] text-soft">Planned features are included in the plan when they ship.</p>
         </div>
       </section>
 

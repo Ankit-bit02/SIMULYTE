@@ -7,13 +7,13 @@ import { altBand, h2, sectionY } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Knowledge center",
-  description: "Engineering articles, simulation tutorials, documentation, research notes and release notes.",
+  description: "Tutorials, articles, documentation and release notes for SIMULYTE: NBC 105 seismic design, IS code design, drift, joints, reports and drawings.",
 };
 
 export default function ResourcesPage() {
   return (
     <>
-      <PageHero title="Knowledge center" lead="Articles, tutorials, documentation, research notes and release notes." />
+      <PageHero title="Knowledge center" lead="How to design with SIMULYTE, and the engineering behind it: tutorials, articles, documentation and release notes." />
 
       <section className={`shell ${sectionY}`}>
         <Suspense fallback={<p className="text-soft">Loading resources…</p>}>

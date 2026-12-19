@@ -2,18 +2,18 @@
 
 import { useRef } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { ResultViewer, type ViewerScene } from "./ResultViewer";
+import { AppShot } from "./AppShot";
 import { h2 } from "@/lib/ui";
 
-const screens: { caption: string; label: string; scene: ViewerScene; legend?: boolean }[] = [
-  { caption: "Model: generated frame, fixed supports, lateral loads", label: "Model view with supports and loads",
-    scene: { kind: "building", mode: "plain", supports: true, loads: true }, legend: false },
-  { caption: "Combined stress with mesh lines", label: "Combined stress results",
-    scene: { kind: "building", mode: "stress", deform: 0.8, meshLines: true } },
-  { caption: "Displacement magnitude", label: "Displacement results",
-    scene: { kind: "building", mode: "disp", deform: 1.3, ghost: true } },
-  { caption: "Plate bending stress", label: "Plate von Mises stress", scene: { kind: "plate", field: "stress" } },
-  { caption: "Two scenarios on one scale", label: "Scenario comparison", scene: { kind: "compare" } },
+const screens: { src: string; caption: string; alt: string }[] = [
+  { src: "/images/app/start.webp", caption: "Start from a typical building, or describe your own", alt: "Start screen with typical buildings" },
+  { src: "/images/app/wizard.webp", caption: "Three short steps: shape, structure and site", alt: "New building wizard, structure step" },
+  { src: "/images/home/app-model.webp", caption: "The building in six parts; the 3D model follows every change", alt: "Model step with the building parts and the 3D frame" },
+  { src: "/images/app/analyse.webp", caption: "Is it safe? Sway, twist and soft storey in plain words", alt: "Analyse step with earthquake verdicts" },
+  { src: "/images/app/seismic.webp", caption: "Bending moments, with every NBC 105 number one click away", alt: "Bending moment diagrams and the NBC 105 seismic panel" },
+  { src: "/images/app/design-fix.webp", caption: "Whatever fails is red, and listed with its fix", alt: "Design step with failing joints in red" },
+  { src: "/images/app/outputs.webp", caption: "Report, drawings, ETABS model and quantities", alt: "Outputs step, ready to build" },
+  { src: "/images/app/drawing-beams.webp", caption: "A1 drawing sheets, viewed and marked up in the app", alt: "Beam details drawing sheet" },
 ];
 
 const arrow =
@@ -32,7 +32,7 @@ export function ScreenCarousel() {
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <h2 className={h2}>Product screens</h2>
-          <p className="mt-3 text-body">Every view is rendered live from the solver.</p>
+          <p className="mt-3 text-body">Taken from the app, on a four-storey house in Kathmandu.</p>
         </div>
         <div className="flex gap-2">
           <button type="button" onClick={() => go(-1)} aria-label="Previous screen" className={arrow}><ArrowLeft size={17} /></button>
@@ -47,16 +47,8 @@ export function ScreenCarousel() {
         aria-label="Product screens"
       >
         {screens.map((s) => (
-          <figure key={s.caption} data-slide className="w-[min(86%,720px)] shrink-0 snap-start">
-            <ResultViewer
-              theme="light"
-              className="h-[320px] rounded-[14px] border border-rule md:h-[400px]"
-              label={s.label}
-              scene={s.scene}
-              legend={s.legend ?? true}
-              autoRotate
-              interactive
-            />
+          <figure key={s.src} data-slide className="w-[min(86%,720px)] shrink-0 snap-start">
+            <AppShot src={s.src} alt={s.alt} />
             <figcaption className="mt-3 text-[13px] text-soft">{s.caption}</figcaption>
           </figure>
         ))}

@@ -3,7 +3,7 @@ import { site } from "@/config/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = `${site.name}: Know how a structure behaves before it is built`;
+export const alt = `${site.name}: Design a building that passes NBC 105`;
 
 export default function OpengraphImage() {
   const jet = ["#0A1E9C", "#00B4F0", "#5EE38A", "#F5D300", "#FF5A00", "#B4000E"];
@@ -33,16 +33,16 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 76, fontWeight: 600, lineHeight: 1.06, letterSpacing: -2.5 }}>Know how a structure behaves</div>
-          <div style={{ fontSize: 76, fontWeight: 600, lineHeight: 1.06, letterSpacing: -2.5 }}>before it is built.</div>
-          <div style={{ marginTop: 26, fontSize: 30, color: "#4B5262" }}>Finite element analysis for building frames, in the browser.</div>
+          <div style={{ fontSize: 76, fontWeight: 600, lineHeight: 1.06, letterSpacing: -2.5 }}>Design a building that</div>
+          <div style={{ fontSize: 76, fontWeight: 600, lineHeight: 1.06, letterSpacing: -2.5 }}>passes NBC 105.</div>
+          <div style={{ marginTop: 26, fontSize: 30, color: "#4B5262" }}>From grid to drawings: analysis, design, report.</div>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <div style={{ display: "flex", width: 360, height: 10, borderRadius: 5, overflow: "hidden" }}>
             {jet.map((c) => <div key={c} style={{ flex: 1, background: c }} />)}
           </div>
-          <div style={{ fontSize: 22, color: "#6B7280" }}>Static · Modal · Seismic</div>
+          <div style={{ fontSize: 22, color: "#6B7280" }}>NBC 105 · IS 456 · IS 13920 · IS 800</div>
         </div>
       </div>
     ),

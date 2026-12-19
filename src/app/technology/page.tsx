@@ -1,49 +1,37 @@
 import type { Metadata } from "next";
+import { AppShot } from "@/components/AppShot";
 import { CantileverCheck } from "@/components/CantileverCheck";
 import { CtaPanel } from "@/components/CtaPanel";
 import { PageHero } from "@/components/PageHero";
 import { ResultViewer } from "@/components/ResultViewer";
 import { SolverPipeline } from "@/components/SolverPipeline";
+import { benchmarkRun, benchmarks } from "@/content/benchmarks";
 import { altBand, card, h2, sectionLead, sectionY } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Technology",
-  description: "Finite element analysis, numerical solvers, physics-based modelling and scientific visualization behind the platform.",
+  description: "The finite element engine behind SIMULYTE: the solver, NBC 105 seismic analysis, IS code design, and the benchmarks every release must pass.",
 };
 
 const eq =
   "mt-5 overflow-x-auto whitespace-nowrap rounded-xl border border-rule-2 bg-subtle px-5 py-4 font-[Cambria_Math,STIX_Two_Math,Georgia,serif] text-[18px]";
 
-const research = [
-  ["Seismic analysis for Nepal", "Response spectrum analysis following NBC 105:2020, with published worked examples reproduced."],
-  ["Floor diaphragms and shells", "Rigid diaphragm constraints, then shell elements so slabs and walls carry stiffness."],
-  ["Nonlinear behaviour", "P-Δ effects, then material nonlinearity for pushover analysis."],
-  ["Faster solving", "Sparse direct solvers and compiled kernels for models with tens of thousands of DOFs."],
-  ["Verification at scale", "An open benchmark suite and cross-checks against independent solvers."],
-  ["Learning tools", "Interactive explanations that connect the equations to what students see."],
-];
+const engine = [
+  ["Analysis", "3D frame elements with rigid joint zones and end releases, solved by the direct stiffness method for every load case and combination."],
+  ["Earthquake (NBC 105:2020)", "Period, base shear and storey forces; modal and response spectrum analysis; drift, torsion, irregularity and P-Δ checks."],
+  ["Wind (IS 875 Part 3)", "Design wind pressures on the walls and the roof, including uplift on light roofs."],
+  ["Concrete design (IS 456, IS 13920)", "Beams, columns, slabs, walls and stairs; strong column and weak beam; joint shear; confining hoops; laps and anchorage."],
+  ["Steel design (IS 800)", "Members, bracing, connections, base plates and truss roofs, with the seismic checks for steel frames."],
+  ["Foundations", "Isolated and combined footings, rafts with ground beams, and piles from a borehole log."],
+]
 
 export default function TechnologyPage() {
   return (
     <>
       <PageHero
         title="The technology behind the results."
-        lead="Numerical methods, a tested solver and honest visualization. This page shows the equations the platform actually uses."
-        aside={
-          <ResultViewer
-            theme="light"
-            className="h-[340px] rounded-[14px] border border-rule shadow-[0_12px_32px_-12px_rgba(16,24,40,.12)] md:h-[400px]"
-            label="Frame discretised into nodes and elements"
-            legend={false}
-            scene={{ kind: "building", mode: "mesh", nodes: true, supports: true }}
-            yaw={-0.55}
-            pitch={0.2}
-            distance={1.9}
-            fov={24}
-            autoRotate
-            interactive
-          />
-        }
+        lead="A tested finite element engine with the codes built in. This page shows the methods SIMULYTE uses and how they are checked."
+        aside={<AppShot src="/images/app/seismic.webp" alt="Bending moments in 3D beside SIMULYTE's NBC 105 seismic panel" priority />}
       />
 
       {/* Computational engineering + FEA */}
@@ -86,6 +74,50 @@ export default function TechnologyPage() {
       {/* Live verification */}
       <section id="verify" className={`shell scroll-mt-20 ${sectionY}`}>
         <CantileverCheck />
+      </section>
+
+      {/* Benchmarks */}
+      <section id="benchmarks" className={`scroll-mt-20 ${altBand}`}>
+        <div className={`shell ${sectionY}`}>
+          <h2 className={h2}>Every release, 22 known answers</h2>
+          <p className={sectionLead}>
+            Before a release ships, the engine solves {benchmarks.length} problems whose answers are known: {benchmarkRun.checks} values in all, from textbook
+            beams to NBC 105 base shear and IS 456 design. The last run: {benchmarkRun.passed} passed, {benchmarkRun.failed} failed.
+          </p>
+          <div className={`${card} mt-10 overflow-x-auto`}>
+            <table className="w-full min-w-[760px] border-collapse text-[14px]">
+              <thead>
+                <tr className="border-b border-rule-2 text-left text-xs text-soft">
+                  <th className="px-5 py-3 font-medium">Benchmark</th>
+                  <th className="px-3 py-3 font-medium">First check</th>
+                  <th className="px-3 py-3 text-right font-medium">Expected</th>
+                  <th className="px-3 py-3 text-right font-medium">SIMULYTE</th>
+                  <th className="px-3 py-3 text-right font-medium">Checks</th>
+                  <th className="px-5 py-3 text-right font-medium">Largest difference</th>
+                </tr>
+              </thead>
+              <tbody>
+                {benchmarks.map((b) => (
+                  <tr key={b.id} className="border-b border-chip last:border-0">
+                    <td className="px-5 py-3">
+                      <span className="mr-2 font-mono text-xs text-soft">{b.id}</span>
+                      {b.title}
+                    </td>
+                    <td className="px-3 py-3 text-body">{b.quantity}{b.unit ? `, ${b.unit}` : ""}</td>
+                    <td className="px-3 py-3 text-right font-mono">{b.expected}</td>
+                    <td className="px-3 py-3 text-right font-mono">{b.computed}</td>
+                    <td className="px-3 py-3 text-right font-mono text-soft">{b.checks}</td>
+                    <td className="px-5 py-3 text-right font-mono text-[#15803D]">{b.worst}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-[13px] text-soft">
+            Several design benchmarks are compared with values published in IS 456 and SP 16 tables, which are rounded to two or three figures, so they differ
+            by up to about 1%.
+          </p>
+        </div>
       </section>
 
       {/* Physics + visualization */}
@@ -131,10 +163,10 @@ export default function TechnologyPage() {
 
       {/* R&D */}
       <section id="rnd" className={`shell scroll-mt-20 ${sectionY}`}>
-        <h2 className={h2}>Research and development</h2>
-        <p className={sectionLead}>Our research direction, in the order we plan to work on it.</p>
+        <h2 className={h2}>Inside the engine</h2>
+        <p className={sectionLead}>What runs between your building and the drawings.</p>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {research.map(([t, d]) => (
+          {engine.map(([t, d]) => (
             <article key={t} className={`${card} p-6`}>
               <h3 className="text-lg font-semibold">{t}</h3>
               <p className="mt-1.5 text-[15px] text-body">{d}</p>
@@ -143,7 +175,7 @@ export default function TechnologyPage() {
         </div>
       </section>
 
-      <CtaPanel title="Want to check the numbers yourself?" text="We'll walk you through the verification suite on your own cases." />
+      <CtaPanel title="Want to check the numbers yourself?" text="We'll walk you through the 22 benchmarks and run your own building beside them." />
     </>
   );
 }

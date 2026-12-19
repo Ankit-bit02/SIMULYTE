@@ -9,20 +9,15 @@ import { altBand, h2, sectionY, stepNum } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Industries",
-  description: "Where physics-based structural simulation helps today, and which engineering disciplines are on the roadmap.",
+  description: "How structural consultancies, municipalities, contractors, public building programmes, industry and engineering colleges use SIMULYTE.",
 };
 
-const status = {
-  supported: ["Supported today", "bg-[#ECFDF3] text-[#15803D]"],
-  future: ["Partly supported, mostly future", "bg-[#FEF6E7] text-[#92400E]"],
-} as const;
-
 const workflow = [
-  { title: "Model", text: "Build or generate the frame." },
-  { title: "Configure", text: "Assign materials and supports." },
-  { title: "Load", text: "Apply the load case of interest." },
-  { title: "Inspect", text: "Run and read the results." },
-  { title: "Decide", text: "Compare alternatives and report." },
+  { title: "Model", text: "Describe the building or start from a typical one." },
+  { title: "Analyse", text: "Check sway, twist and soft storeys." },
+  { title: "Design", text: "Every member and footing, with its bars." },
+  { title: "Fix", text: "Change sizes or auto-size, and check again." },
+  { title: "Hand over", text: "Report, drawings and quantities." },
 ];
 
 const colHead = "text-[13px] font-medium text-soft";
@@ -33,7 +28,7 @@ export default function IndustriesPage() {
     <>
       <PageHero
         title="Industries"
-        lead="Where physics-based simulation helps, and what the platform supports today. A capability is marked available only when it exists."
+        lead="Who uses SIMULYTE, the problems they bring to it, and the parts of the platform that solve them."
       >
         {industries.map((ind) => (
           <a
@@ -48,7 +43,6 @@ export default function IndustriesPage() {
 
       <section className={`shell ${sectionY}`}>
         {industries.map((ind, i) => {
-          const [tag, cls] = status[ind.status];
           return (
             <article
               key={ind.slug}
@@ -58,8 +52,7 @@ export default function IndustriesPage() {
               }`}
             >
               <div className="min-w-0">
-                <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${cls}`}>{tag}</span>
-                <h2 className="mt-4 text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[30px]">{ind.name}</h2>
+                <h2 className=" text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[30px]">{ind.name}</h2>
                 <p className="mt-3 max-w-[42ch] text-body">{ind.summary}</p>
                 <Link href="/contact" className="mt-6 inline-block text-[15px] font-medium text-accent hover:underline">
                   Talk to us about {ind.name.toLowerCase()} →
@@ -74,7 +67,7 @@ export default function IndustriesPage() {
                   </ul>
                 </div>
                 <div>
-                  <h3 className={colHead}>Simulation applications</h3>
+                  <h3 className={colHead}>What they use it for</h3>
                   <ul className="mt-2 border-t border-rule">
                     {ind.applications.map((a) => <li key={a} className={`${item} text-body`}>{a}</li>)}
                   </ul>
@@ -99,7 +92,7 @@ export default function IndustriesPage() {
       {/* Shared workflow */}
       <section className={altBand}>
         <div className={`shell ${sectionY}`}>
-          <h2 className={h2}>The same workflow, whatever the field</h2>
+          <h2 className={h2}>The same five steps, whoever you are</h2>
           <ol className="mt-11 grid grid-cols-2 border-t border-rule sm:grid-cols-3 lg:grid-cols-5">
             {workflow.map((w, i) => (
               <li key={w.title} className="pr-6 pt-6">
@@ -115,11 +108,11 @@ export default function IndustriesPage() {
       </section>
 
       <CtaPanel
-        title="Working in a field we haven't listed?"
-        text="Tell us about your structures and loads. We'll say plainly what the platform can and cannot do for you today."
+        title="Working on something we haven't listed?"
+        text="Tell us about your buildings. We'll show you SIMULYTE on one of them."
       >
         <ButtonLink href="/contact" variant="mint">Contact our team</ButtonLink>
-        <ButtonLink href="/products#roadmap" variant="onDark">See the roadmap</ButtonLink>
+        <ButtonLink href="/products" variant="onDark">See the platform</ButtonLink>
       </CtaPanel>
     </>
   );

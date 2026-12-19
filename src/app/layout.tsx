@@ -11,11 +11,11 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Structural simulation software`,
+    default: `${site.name} | Structural design software for NBC 105`,
     template: `%s | ${site.name}`,
   },
   description:
-    "Finite element analysis for building frames, in the browser. Model, load, solve, and check every result.",
+    "Design RC and steel buildings to NBC 105:2020 and the IS codes: analysis, member design, foundations, calculation report and A1 drawings.",
   openGraph: { type: "website", siteName: site.name, url: site.url },
 };
 

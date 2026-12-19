@@ -78,7 +78,6 @@ export function ResourceBrowser() {
           Nothing matches that search. Try another word or choose All.
         </p>
       )}
-      <p className="mt-8 text-[13px] text-soft">All articles here are demonstration content written for this prototype.</p>
     </>
   );
 }

@@ -1,80 +1,100 @@
-import type { Status } from "@/components/StatusTag";
-
-export const capabilities: { name: string; area: string; status: Status }[] = [
-  { name: "3D frame modelling and generator", area: "Model", status: "available" },
-  { name: "Per-member section and material editing", area: "Model", status: "available" },
-  { name: "Concrete, steel and reinforcement library", area: "Materials", status: "available" },
-  { name: "Cracked and transformed sections", area: "Materials", status: "available" },
-  { name: "Fixed, pinned and roller supports", area: "Supports", status: "available" },
-  { name: "Gravity, point, member, lateral and wind loads", area: "Loads", status: "available" },
-  { name: "Earthquake ground motion input", area: "Loads", status: "available" },
-  { name: "Linear static, modal and linear time history", area: "Analysis", status: "available" },
-  { name: "Stress, strain and displacement contours", area: "Results", status: "available" },
-  { name: "Scenario comparison", area: "Results", status: "available" },
-  { name: "Verification test suite", area: "Quality", status: "available" },
-  { name: "NBC 105:2020 response spectrum", area: "Analysis", status: "planned" },
-  { name: "Rigid diaphragms and P-Δ", area: "Analysis", status: "planned" },
-  { name: "Shell elements for slabs and walls", area: "Elements", status: "planned" },
-  { name: "RC and steel design checks", area: "Design", status: "planned" },
-  { name: "PDF reports and CSV export", area: "Output", status: "planned" },
-  { name: "DXF and IFC import", area: "Interop", status: "planned" },
-  { name: "Team workspaces and offline desktop", area: "Platform", status: "planned" },
+export const capabilityGroups: { area: string; items: string[] }[] = [
+  {
+    area: "Model",
+    items: [
+      "Three-step setup: shape, structure, site",
+      "Typical buildings to start from",
+      "Rectangular, skewed and radial grids",
+      "Openings, balconies and staircases on the plan",
+      "Shear walls and lift cores",
+      "Flat slabs with drop panels",
+      "Steel frames, bracing and truss roofs",
+      "Table editor, undo and redo",
+    ],
+  },
+  {
+    area: "Analysis",
+    items: [
+      "Linear static analysis with an equilibrium check",
+      "Modal analysis and mass participation",
+      "NBC 105:2020 equivalent static and response spectrum",
+      "Storey drift at ULS and SLS",
+      "Torsion, soft storey and other irregularity checks",
+      "P-Δ stability check",
+      "IS 875 Part 3 wind, including roofs",
+    ],
+  },
+  {
+    area: "Design",
+    items: [
+      "IS 456 beams, columns and slabs",
+      "IS 13920 ductile detailing and joint checks",
+      "IS 800 steel members and connections",
+      "Shear walls and coupling beams",
+      "Staircases",
+      "Bars chosen, spaced, lapped and anchored",
+      "Auto-sizing of failing members",
+    ],
+  },
+  {
+    area: "Foundations",
+    items: ["Isolated and combined footings", "Raft with ground beams", "Pile foundations from a borehole log", "Tie beams at plinth level"],
+  },
+  {
+    area: "Outputs",
+    items: [
+      "Full calculation report (PDF)",
+      "A1 structural drawings: PDF and DXF",
+      "Bar bending schedule and quantities",
+      "Drawing viewer with notes, clouds and revisions",
+      "ETABS .e2k export and result comparison",
+      "View the building in AR on a phone or laptop",
+    ],
+  },
+  {
+    area: "Quality",
+    items: ["22 benchmarks with known answers on every release", "Plain-language verdicts with the numbers behind them", "Guided tour for new users"],
+  },
 ];
 
-export const analysisTypes: { name: string; text: string; status: Status }[] = [
-  { name: "Linear static", status: "available",
-    text: "Solves [K]{u} = {F} for displacements, member forces, stresses, strains and reactions, with an equilibrium check on every run." },
-  { name: "Modal", status: "available",
-    text: "Natural periods, mode shapes and mass participation from the generalised eigenproblem." },
-  { name: "Linear seismic time history", status: "available",
-    text: "Modal superposition with Newmark integration under a defined ground acceleration. Educational, not code-certified." },
-  { name: "Response spectrum, P-Δ and nonlinear pushover", status: "planned",
-    text: "On the roadmap after the verification gates below." },
+export const analysisTypes: { name: string; text: string }[] = [
+  { name: "Linear static", text: "Solves [K]{u} = {F} for every load case and combination: displacements, member forces and reactions, with an equilibrium check on every run." },
+  { name: "Modal", text: "Natural periods, mode shapes and mass participation, shown moving in 3D." },
+  { name: "NBC 105:2020 seismic", text: "Equivalent static and response spectrum methods, chosen automatically where the code allows, with drift, torsion, irregularity and P-Δ checks." },
+  { name: "IS 875 wind", text: "Wind pressures on the walls and roof, carried into the design load combinations." },
 ];
 
 export const productWorkflow: [string, string][] = [
-  ["Model", "generate a frame from floors, bays and spans, then edit members."],
-  ["Configure", "assign concrete or steel, section sizes and cracked stiffness."],
-  ["Constrain", "fixed, pinned or roller supports."],
-  ["Load", "gravity, point, member, lateral, wind and ground motion."],
-  ["Solve", "watch each solver step and its log."],
-  ["Inspect", "contours, deformed shape, reactions and member forces."],
-  ["Compare and report", "save scenarios and generate a calculation report."],
+  ["Model", "describe the grid, storeys, structure and site, or start from a typical building."],
+  ["Analyse", "see whether it sways, twists or has a soft storey, in plain words and in numbers."],
+  ["Design", "every member, joint, slab, stair and footing is checked and its bars are chosen."],
+  ["Outputs", "download the report, the drawings and the quantities, or open the building in ETABS."],
 ];
 
-export const formats: { format: string; use: string; status: Status }[] = [
-  { format: "Model JSON (versioned schema)", use: "Input and output", status: "available" },
-  { format: "Results JSON", use: "Output", status: "available" },
-  { format: "PDF calculation report", use: "Output", status: "planned" },
-  { format: "CSV and Excel results", use: "Output", status: "planned" },
-  { format: "DXF, IFC", use: "Geometry import", status: "planned" },
+export const formats: { format: string; use: string }[] = [
+  { format: "Model file (JSON)", use: "Save and open buildings" },
+  { format: "Calculation report (PDF)", use: "Submission and checking" },
+  { format: "Structural drawings (PDF, A1 or A3)", use: "Printing for site" },
+  { format: "Structural drawings (DXF)", use: "AutoCAD, BricsCAD, LibreCAD" },
+  { format: "Any DXF drawing", use: "View the architect's plans in the app" },
+  { format: "ETABS model (.e2k)", use: "Independent check in ETABS" },
+  { format: "3D model (glTF, USDZ)", use: "Augmented reality" },
 ];
 
 export const specs: [string, string][] = [
-  ["Element type", "3D Euler–Bernoulli frame, 12 DOF"],
-  ["Plates", "Kirchhoff plate, Navier series solution"],
-  ["Solver", "Direct stiffness method, banded Cholesky factorisation"],
-  ["Eigen solver", "Subspace iteration with Rayleigh–Ritz"],
-  ["Time integration", "Newmark average acceleration"],
-  ["Sections", "Rectangular; cracked and transformed options"],
-  ["Units", "SI internally; kN, mm and MPa shown"],
-  ["Verification", "Closed-form benchmark suite, equilibrium check per run"],
+  ["Seismic code", "NBC 105:2020"],
+  ["Concrete design", "IS 456:2000, IS 13920:2016"],
+  ["Steel design", "IS 800:2007"],
+  ["Loads", "IS 875 Parts 1–3"],
+  ["Elements", "3D frame elements with rigid zones and releases"],
+  ["Solver", "Direct stiffness method"],
+  ["Units", "kN, m and mm, MPa"],
+  ["Verification", "22 benchmarks, 102 checked values per release"],
 ];
 
 export const requirements: [string, string][] = [
-  ["Browser", "Latest two versions of Chrome, Edge, Firefox or Safari"],
-  ["Graphics", "WebGL 2 capable GPU"],
+  ["Browser", "Latest Chrome, Edge, Firefox or Safari"],
+  ["Graphics", "Any computer with WebGL"],
   ["Memory", "8 GB RAM recommended"],
-  ["Connection", "Broadband for cloud solving; offline desktop edition planned"],
-];
-
-export const roadmap: { version: string; theme: string; text: string; status: Status }[] = [
-  { version: "Version 1", theme: "Learn and check", status: "current",
-    text: "Frame analysis, modal, time history, scenarios and the verification suite." },
-  { version: "Version 1.x", theme: "Code-ready analysis", status: "planned",
-    text: "Rigid diaphragm, P-Δ, NBC 105:2020 response spectrum and load combinations." },
-  { version: "Version 2", theme: "Professional design", status: "planned",
-    text: "Shells, RC and steel design checks, IFC import and team workspaces." },
-  { version: "Version 3", theme: "Platform", status: "planned",
-    text: "Nonlinear pushover, soil springs, more design codes and a public API." },
+  ["Saving", "Buildings are saved automatically in your browser"],
 ];

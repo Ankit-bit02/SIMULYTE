@@ -14,7 +14,7 @@ export function Footer() {
           <div className="col-span-2">
             <Logo />
             <p className="mt-4 max-w-[34ch] text-body">
-              Structural simulation software for engineers in Nepal. Model, load, solve and check every result.
+              Structural design software for engineers in Nepal. NBC 105 and the IS codes, from grid to drawings.
             </p>
             <ButtonLink href="/contact" variant="secondary" className="mt-6 min-h-11" arrow>
               Talk to us

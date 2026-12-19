@@ -6,8 +6,8 @@ type Chip = { label: string; value: string };
 
 /** Looping product video in an app-window frame, with two floating facts. */
 export function HeroVideo({
-  src, poster, width, height, chips,
-}: { src: string; poster: string; width: number; height: number; chips: Chip[] }) {
+  src, poster, width, height, label, chips,
+}: { src: string; poster: string; width: number; height: number; label: string; chips: Chip[] }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -26,7 +26,8 @@ export function HeroVideo({
   }, []);
 
   return (
-    <div className="relative mx-auto w-full max-w-[1080px]">
+    // Never taller than the screen: at most 880 px wide, and narrower on short screens (the video is 16:10).
+    <div className="relative mx-auto w-full max-w-[880px]" style={{ maxWidth: "min(880px, calc((100svh - 140px) * 1.6))" }}>
       {/* glow behind the window */}
       <div aria-hidden="true" className="absolute -inset-x-10 -bottom-10 top-16 -z-10 rounded-[48px] bg-[radial-gradient(60%_60%_at_50%_40%,rgba(0,119,178,.25),transparent_70%)] blur-2xl" />
 
@@ -47,7 +48,7 @@ export function HeroVideo({
           loop
           playsInline
           preload="metadata"
-          aria-label="Product demo: a five-storey frame is modelled, loaded, solved, and coloured by displacement"
+          aria-label={label}
         >
           <source src={src} type="video/mp4" />
         </video>

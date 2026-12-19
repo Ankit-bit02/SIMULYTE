@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CtaPanel } from "@/components/CtaPanel";
 import { PageHero } from "@/components/PageHero";
-import { ResultViewer } from "@/components/ResultViewer";
+import { AppShot } from "@/components/AppShot";
 import { altBand, card, h2, sectionLead, sectionY, stepNum } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "About us",
-  description: "An early-stage engineering technology company in Kathmandu, making advanced structural simulation accessible.",
+  description: "An engineering technology company in Kathmandu, building SIMULYTE: structural design software for Nepal's buildings.",
 };
 
 const values: [string, string][] = [
@@ -28,7 +28,7 @@ const roles: [string, string, string][] = [
 
 const approach: [string, string][] = [
   ["Software engineering", "A fast, reliable product that runs in the browser and scales to real models."],
-  ["Numerical methods", "A correct solver: direct stiffness, eigen solvers and time integration, tested against exact answers."],
+  ["Numerical methods", "A correct solver: direct stiffness, eigen solvers and response spectrum analysis, tested against exact answers."],
   ["Structural engineering", "Workflows, units and outputs that match how engineers design and check structures."],
 ];
 
@@ -36,33 +36,19 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        title="Making advanced engineering simulation accessible."
-        lead="An early-stage engineering technology company, starting in Kathmandu with international ambitions."
-        aside={
-          <ResultViewer
-            theme="light"
-            className="h-[320px] rounded-[14px] border border-rule shadow-[0_12px_32px_-12px_rgba(16,24,40,.12)] md:h-[380px]"
-            label="Frame stress contour"
-            legend={false}
-            scene={{ kind: "building", mode: "stress", deform: 0.6 }}
-            yaw={-1.05}
-            pitch={0.18}
-            distance={1.9}
-            fov={24}
-            autoRotate
-            interactive
-          />
-        }
+        title="Structural design software, built for Nepal."
+        lead="An engineering technology company in Kathmandu, building the structural design software Nepal's engineers need."
+        aside={<AppShot src="/images/app/start.webp" alt="SIMULYTE's start screen: what are you designing today?" priority />}
       />
 
       {/* Story, mission, vision */}
       <section className={`shell grid items-start gap-12 lg:grid-cols-2 lg:gap-16 ${sectionY}`}>
         <div>
           <h2 className={h2}>Our story</h2>
-          <p className="mt-5 text-lg">Powerful simulation software already exists, but it is expensive, desktop-bound and hard to learn.</p>
+          <p className="mt-5 text-lg">Powerful structural software already exists, but it is expensive, built for other countries&apos; codes, and hard to learn.</p>
           <p className="mt-3 text-body">
             Many students, small consultancies and reviewers never get to use it. We started with one question: could a transparent,
-            tested structural solver run in a browser and still be trusted? The platform on this site is our answer in progress.
+            tested structural design tool, built around NBC 105, run in a browser and still be trusted? SIMULYTE is our answer.
           </p>
         </div>
         <div className="grid gap-5">
@@ -141,7 +127,7 @@ export default function AboutPage() {
 
       <CtaPanel
         title="Want to work with us?"
-        text="We're looking for partner universities, pilot users and engineers who want better analysis tools."
+        text="We're looking for partner colleges, consultancies and engineers who want better design tools."
       >
         <ButtonLink href="/contact" variant="mint">Contact us</ButtonLink>
         <ButtonLink href="/contact?tab=demo" variant="onDark">Request a demo</ButtonLink>

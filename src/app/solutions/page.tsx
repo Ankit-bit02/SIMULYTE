@@ -3,20 +3,19 @@ import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CtaPanel } from "@/components/CtaPanel";
 import { PageHero } from "@/components/PageHero";
-import { ResultViewer } from "@/components/ResultViewer";
-import { SeismicChart } from "@/components/SeismicChart";
+import { AppShot } from "@/components/AppShot";
 import { solutions } from "@/content/solutions";
 import { h2, sectionY } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Solutions",
-  description: "Structural, seismic and material analysis, design comparison, and research and education with physics-based simulation.",
+  description: "Earthquake design to NBC 105, RC and steel building design, walls and cores, drawings for site, and teaching with SIMULYTE.",
 };
 
 export default function SolutionsPage() {
   return (
     <>
-      <PageHero title="Solutions" lead="How computational simulation answers specific engineering questions.">
+      <PageHero title="Solutions" lead="The questions SIMULYTE answers on a real building project, from the first grid to the drawings for site.">
         {solutions.map((s) => (
           <a
             key={s.id}
@@ -55,25 +54,7 @@ export default function SolutionsPage() {
               </div>
 
               <figure className={`min-w-0 ${flip ? "lg:order-1" : ""}`}>
-                {s.visual.type === "seismic" ? (
-                  <>
-                    <div className="h-[380px] overflow-hidden rounded-[14px] border border-rule bg-white md:h-[420px]">
-                      <SeismicChart theme="light" />
-                    </div>
-                    <figcaption className="mt-3 text-[13px] text-soft">
-                      Single oscillator, T = 0.9 s, 5% damping, illustrative ground motion with 0.25 g peak. Newmark integration.
-                    </figcaption>
-                  </>
-                ) : (
-                  <ResultViewer
-                    theme="light"
-                    className="h-[380px] rounded-[14px] border border-rule md:h-[420px]"
-                    label={s.visual.label}
-                    scene={s.visual.scene}
-                    autoRotate
-                    interactive
-                  />
-                )}
+                <AppShot src={s.image.src} alt={s.image.alt} />
               </figure>
             </div>
           </section>

@@ -1,45 +1,42 @@
-export type SupportStatus = "supported" | "future";
-
 export interface Industry {
   slug: string;
   name: string;
   cardTitle: string;
   summary: string;
-  status: SupportStatus;
   challenges: string[];
   applications: string[];
   capabilities: string[];
 }
 
 export const industries: Industry[] = [
-  { slug: "civil", name: "Civil engineering", cardTitle: "Structural and civil engineering", status: "supported",
-    summary: "Analyse building frames under gravity, wind and earthquake loads before construction.",
-    challenges: ["Concrete and steel frames that must resist gravity, wind and earthquakes", "Checking sway and stress in early design", "Comparing column and beam sizes quickly"],
-    applications: ["Frame analysis under combined loads", "Seismic response of multi-storey buildings", "Section-size studies"],
-    capabilities: ["3D frame model and generator", "Linear static, modal, time history", "Stress, strain, deformation, reactions"] },
-  { slug: "infrastructure", name: "Construction and infrastructure", cardTitle: "Infrastructure development", status: "supported",
-    summary: "Use frame models to study structural options for public buildings and facilities.",
-    challenges: ["Many building types under one programme", "Reviewing designs from different consultants", "Communicating structural behaviour to non-engineers"],
-    applications: ["Independent re-analysis of simple frames", "Visual results for review meetings", "Scenario comparison of alternatives"],
-    capabilities: ["Frame analysis, comparison and visual results today", "Bridges, plates and shells planned"] },
-  { slug: "hydropower", name: "Hydropower", cardTitle: "Hydropower and energy", status: "future",
-    summary: "Powerhouse frames can be studied today; dams, tunnels and penstocks need future element types.",
-    challenges: ["Powerhouse and switchyard structures", "Seismic demand in mountain regions", "Large concrete structures with complex geometry"],
-    applications: ["Powerhouse building frames under seismic loading", "Future: solid and shell models for intakes and dams"],
-    capabilities: ["Frame elements for powerhouse buildings", "Solid elements and fluid loads planned"] },
-  { slug: "geotechnical", name: "Geotechnical engineering", cardTitle: "Geotechnical engineering", status: "future",
-    summary: "Soil and foundation modelling is on the roadmap. Supports are treated as ideal today.",
-    challenges: ["Foundation flexibility changes how frames carry load", "Slope and retaining structures", "Soil–structure interaction under earthquakes"],
-    applications: ["Future: spring supports for foundation flexibility", "Future: soil–structure interaction"],
-    capabilities: ["Ideal fixed, pinned and roller supports today", "Elastic spring supports planned"] },
-  { slug: "mechanical", name: "Mechanical engineering", cardTitle: "Mechanical engineering", status: "future",
-    summary: "Steel frames and supports can be modelled today; machine parts need solid elements that are planned.",
-    challenges: ["Equipment support frames and platforms", "Vibration of supporting structures", "Component stress in machine parts"],
-    applications: ["Steel support frames under static loads", "Natural frequencies of support structures", "Future: solid-element component analysis"],
-    capabilities: ["Steel frames, modal analysis", "Solid elements planned"] },
-  { slug: "academic", name: "Academic research", cardTitle: "Research and education", status: "supported",
-    summary: "A transparent solver for teaching structural analysis and earthquake engineering.",
-    challenges: ["Students rarely see the full chain from equations to results", "Expensive licences limit access", "Assignments need reproducible models"],
-    applications: ["Classroom demonstrations of FEA and dynamics", "Verification exercises against hand calculations", "Research prototypes built on a tested core"],
-    capabilities: ["Open method, verification tests, scenario comparison", "Classroom licensing planned"] },
+  { slug: "consultancy", name: "Structural consultancies", cardTitle: "Structural consultancies",
+    summary: "Design houses, apartments, schools and sheds to NBC 105 and the IS codes, and hand over the report and drawings.",
+    challenges: ["Many small buildings, each needing a full design", "Reports and drawings take longer than the analysis", "Clients change the plan after the design is done"],
+    applications: ["Residential and commercial RC buildings", "Steel sheds and warehouses", "Redesign after a change in minutes, not days"],
+    capabilities: ["NBC 105 analysis and IS 456 / 13920 / 800 design", "Calculation report and A1 drawings", "Auto-sizing and bar bending schedule"] },
+  { slug: "municipality", name: "Municipalities and checking engineers", cardTitle: "Permit review",
+    summary: "Check a submitted design independently: model the building in minutes and compare the forces and member sizes.",
+    challenges: ["Designs arrive from many consultants in many formats", "Little time to check each one", "Calculations are hard to follow"],
+    applications: ["Independent check of submitted buildings", "Drift and irregularity screening", "Comparing with the submitted ETABS model"],
+    capabilities: ["Plain-language verdicts with the numbers behind them", "Report with code clauses", "ETABS export and comparison"] },
+  { slug: "contractor", name: "Contractors and developers", cardTitle: "Contractors and developers",
+    summary: "Quantities and bar bending schedules straight from the design, and drawings the site team can read.",
+    challenges: ["Steel and concrete quantities needed early", "Bar bending done by hand on site", "Drawings that leave questions open"],
+    applications: ["Concrete and steel quantities by bar size", "Bar bending schedule for the whole building", "Marked-up drawings with revisions"],
+    capabilities: ["Bar bending schedule and quantities", "A1 drawings in PDF and DXF", "Notes, clouds and revisions on sheets"] },
+  { slug: "public", name: "Schools, hospitals and public buildings", cardTitle: "Public buildings",
+    summary: "Buildings where people gather or that must work after an earthquake, designed with the right importance factor.",
+    challenges: ["Higher earthquake demand for important buildings", "Large open halls and long spans", "Many similar blocks across a programme"],
+    applications: ["Importance factors 1.25 and 1.5 (NBC 105)", "Flat slabs and long-span steel roofs", "Typical blocks reused and changed quickly"],
+    capabilities: ["NBC 105 importance classes", "Flat slabs, walls and steel roofs", "Templates and quick edits"] },
+  { slug: "industrial", name: "Industrial and steel structures", cardTitle: "Industrial and steel",
+    summary: "Warehouses, factories and workshops in steel, with bracing, truss roofs and wind on the roof.",
+    challenges: ["Light roofs where wind uplift governs", "Bracing layouts that change the whole frame", "Connections and base plates"],
+    applications: ["Portal frames and braced frames", "Truss roofs with IS 875 roof wind", "Steel floors on RC storeys"],
+    capabilities: ["IS 800 members, connections and base plates", "IS 875 Part 3 wind", "Steel quantities"] },
+  { slug: "academic", name: "Engineering colleges", cardTitle: "Teaching and research",
+    summary: "Show students the whole chain, from loads to drawings, with every formula and clause in view.",
+    challenges: ["Students rarely see a complete building design", "Expensive licences limit access", "Hand calculations stop at one member"],
+    applications: ["Design projects on real buildings", "Checking hand calculations against the software", "Comparing NBC 105 with other methods"],
+    capabilities: ["Guided tour with formulas", "Verification benchmarks", "Classroom licences"] },
 ];
