@@ -28,7 +28,7 @@ export function LegalPage({ doc }: { doc: LegalKey }) {
 
       <h1 className="mt-10 text-[32px] font-semibold leading-[1.12] tracking-[-0.03em] md:text-[42px]">{d.title}</h1>
       <p className="mt-4 rounded-lg bg-subtle px-4 py-3 text-[13px] text-soft">
-        Sample text for the prototype. Have the final version reviewed before launch.
+        Last updated 9 December 2026.
       </p>
 
       <div className="mt-6 border-t border-rule">

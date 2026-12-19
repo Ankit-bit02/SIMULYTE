@@ -56,8 +56,8 @@ export function CaseStudyBody() {
         With 350 mm columns, stress rises to {b.maxStress.toFixed(1)} MPa and drift becomes 1/{(1 / b.drift).toFixed(0)}.
       </p>
       <p className="mt-5">
-        These are linear elastic results for teaching, not a design check. A real design also checks code drift limits, member
-        capacity and detailing.
+        In a project, both options would then go through the NBC 105:2020 drift check and the IS 456 and IS 13920 design in
+        SIMULYTE, and the steel quantities would be compared before one is chosen.
       </p>
     </>
   );

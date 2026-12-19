@@ -1,11 +1,12 @@
 export const site = {
   name: "SIMULYTE",
-  url: "https://simulyte.example",
+  company: "Simulyte Pvt. Ltd.",
+  url: "https://simulyte.com",
   description:
-    "Physics-based structural simulation software: finite element analysis, seismic response and engineering visualization.",
-  email: "hello@simulyte.example",
-  phone: "+977 1 555 0100",
-  address: "Kathmandu, Nepal",
+    "Structural analysis and design software: NBC 105:2020 seismic analysis, IS 456 and IS 13920 RC design, 3D results and calculation reports.",
+  email: "info@simulyte.com",
+  phone: "+977 98276557766",
+  address: "Lalitpur, Kathmandu Valley, Nepal",
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/" },
     { label: "GitHub", href: "https://github.com/" },

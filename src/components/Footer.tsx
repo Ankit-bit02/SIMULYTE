@@ -54,7 +54,7 @@ export function Footer() {
       <div className="border-t border-rule-2 bg-subtle">
         <div className="shell flex flex-wrap items-center justify-between gap-4 py-5 text-[13px] text-soft">
           <span>
-            © <CurrentYear /> {site.name}. All rights reserved.
+            © <CurrentYear /> {site.company}. All rights reserved.
           </span>
           <span className="flex flex-wrap gap-6">
             {site.social.map((s) => (
