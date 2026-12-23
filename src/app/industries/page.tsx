@@ -54,8 +54,8 @@ export default function IndustriesPage() {
               <div className="min-w-0">
                 <h2 className=" text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[30px]">{ind.name}</h2>
                 <p className="mt-3 max-w-[42ch] text-body">{ind.summary}</p>
-                <Link href="/contact" className="mt-6 inline-block text-[15px] font-medium text-accent hover:underline">
-                  Talk to us about {ind.name.toLowerCase()} →
+                <Link href={ind.page ?? "/contact"} className="mt-6 inline-block text-[15px] font-medium text-accent hover:underline">
+                  {ind.page ? `See SIMULYTE for ${ind.name.toLowerCase()} →` : `Talk to us about ${ind.name.toLowerCase()} →`}
                 </Link>
               </div>
 

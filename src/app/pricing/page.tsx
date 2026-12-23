@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { Check, Minus } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Check, Minus } from "lucide-react";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CtaPanel } from "@/components/CtaPanel";
 import { PageHero } from "@/components/PageHero";
 import { PricingPlans } from "@/components/PricingPlans";
-import { billingFaq, comparison, type Cell } from "@/content/pricing";
-import { altBand, h2, sectionY } from "@/lib/ui";
+import { billingFaq, comparison, institutions, type Cell } from "@/content/pricing";
+import { altBand, card, h2, sectionLead, sectionY } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Plans and pricing",
-  description: "SIMULYTE plans for students, engineers, consultancies and institutions, in Nepalese rupees.",
+  description: "SIMULYTE plans for students, engineers and firms in Nepalese rupees, and accounts for engineering colleges and municipalities.",
 };
 
 function CellView({ v }: { v: Cell }) {
@@ -25,8 +26,8 @@ export default function PricingPage() {
     <>
       <PageHero
         badge="Launch pricing"
-        title="Plans for students, engineers and teams."
-        lead="Start free while you learn. Move to a paid plan when you hand over real projects."
+        title="Plans for students, engineers and firms."
+        lead="Start free while you learn. Move to a paid plan when you hand over real projects and run them in SIMULYTE. Colleges start with a free trial; municipalities pay nothing."
       />
 
       {/* Plans */}
@@ -35,6 +36,43 @@ export default function PricingPage() {
         <p className="mx-auto mt-8 max-w-[640px] text-center text-[13px] text-soft">
           Prices in Nepalese rupees, excluding VAT. Plans open with the public launch; contact us for early access.
         </p>
+      </section>
+
+      {/* Colleges and municipalities */}
+      <section className="shell pb-20 md:pb-28">
+        <h2 className={h2}>Colleges and municipalities</h2>
+        <p className={sectionLead}>Their own account types, with the tools for teaching and for permit review.</p>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {institutions.map((x) => (
+            <Link
+              key={x.name}
+              href={x.href}
+              className={`${card} group flex flex-col p-7 transition-all duration-300 hover:-translate-y-1 hover:border-navy/20 hover:shadow-[0_20px_40px_-24px_rgba(1,59,112,.45)]`}
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
+                <div>
+                  <h3 className="text-xl font-semibold text-fg">{x.name}</h3>
+                  <p className="mt-1 text-[15px] text-body">{x.audience}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-2xl font-semibold text-navy">{x.price}</p>
+                  <p className="text-[13px] text-soft">{x.note}</p>
+                </div>
+              </div>
+              <ul className="mt-6 flex-1 space-y-2.5 border-t border-rule pt-5 text-[15px]">
+                {x.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2.5">
+                    <Check size={16} className="mt-1 shrink-0 text-accent" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-navy">
+                See how it works <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* Comparison */}
@@ -102,7 +140,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <CtaPanel title="Need a licence for a whole department?" text="We'll shape a plan around your course, firm or institution.">
+      <CtaPanel title="Need a licence for a whole firm or college?" text="We'll shape a plan around your firm, department or institution.">
         <ButtonLink href="/contact" variant="mint">Talk to sales</ButtonLink>
         <ButtonLink href="/contact?tab=demo" variant="onDark">Request a demo</ButtonLink>
       </CtaPanel>

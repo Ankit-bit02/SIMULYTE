@@ -155,7 +155,7 @@ function Industries() {
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-[620px]">
           <h2 className={h2}>Built for the people who design and check buildings.</h2>
-          <p className={sectionLead}>From one engineer&apos;s houses to a municipality&apos;s permit desk.</p>
+          <p className={sectionLead}>From one engineer&apos;s houses to a whole firm, a college class and a municipality&apos;s permit desk.</p>
         </div>
         <ButtonLink href="/industries" variant="secondary" arrow>
           All industries
@@ -169,7 +169,7 @@ function Industries() {
           return (
             <Link
               key={ind.slug}
-              href="/industries"
+              href={ind.page ?? `/industries#${ind.slug}`}
               data-reveal
               className={`group flex flex-col rounded-2xl border border-rule p-6 transition-all duration-300 hover:-translate-y-1 hover:border-navy/20 hover:shadow-[0_20px_40px_-24px_rgba(1,59,112,.45)] ${look.bg}`}
             >

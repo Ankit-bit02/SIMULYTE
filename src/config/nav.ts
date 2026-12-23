@@ -4,6 +4,7 @@ export type NavGroup = { title: string; links: NavItem[] };
 export const mainNav: NavItem[] = [
   { label: "Products", href: "/products" },
   { label: "Solutions", href: "/solutions" },
+  { label: "Practice", href: "/practice" },
   { label: "Industries", href: "/industries" },
   { label: "Technology", href: "/technology" },
   { label: "Resources", href: "/resources" },
@@ -17,6 +18,9 @@ export const footerNav: NavGroup[] = [
     links: [
       { label: "Products", href: "/products" },
       { label: "Solutions", href: "/solutions" },
+      { label: "Practice management", href: "/practice" },
+      { label: "For colleges", href: "/colleges" },
+      { label: "For municipalities", href: "/municipalities" },
       { label: "Pricing", href: "/pricing" },
       { label: "Technology", href: "/technology" },
     ],
